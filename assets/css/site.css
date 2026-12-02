@@ -552,6 +552,58 @@ main{max-width:var(--shell);margin:0 auto;padding:0 24px 40px;}
 .xl-link:hover{color:var(--xl-cyan);border-bottom-color:var(--xl-cyan);}
 .markdown-body code{background:rgba(95,211,243,.12);color:#8fe6ff;padding:2px 6px;border-radius:4px;font-family:var(--xl-mono);font-size:16px;}
 
+/* ============ 正文段落 ============ */
+.xl-prose{max-width:760px;margin:18px auto;text-align:left;}
+.xl-prose p{font-size:14.5px;line-height:2;color:#bcd6fb;margin:0 0 16px;}
+.xl-prose p:last-child{margin-bottom:0;}
+.xl-prose b{color:#fff;}
+
+/* ============ 产品卡 ============ */
+.xl-products{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:20px 0 10px;}
+.xl-product{
+  position:relative;flex:1 1 380px;max-width:470px;text-align:left;
+  padding:28px 26px 24px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(160deg,#15295b 0%,#0a1730 100%);
+  border:2px solid #2f60c4;
+  box-shadow:0 14px 32px rgba(0,0,0,.55),inset 0 0 34px rgba(78,168,255,.12);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.xl-product::before{
+  content:'';position:absolute;left:0;top:0;right:0;height:3px;
+  background:linear-gradient(90deg,#3a6ed8,#5fd3f3,#7c5cff);opacity:.9;
+}
+.xl-product:hover{
+  transform:translateY(-8px);border-color:var(--xl-cyan);
+  box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 30px rgba(95,211,243,.28);
+}
+.xl-product-tag{
+  display:inline-block;padding:3px 11px;border-radius:20px;
+  font-family:var(--xl-mono);font-size:15px;letter-spacing:1px;color:#8fe6ff;
+  background:rgba(95,211,243,.10);border:1px solid rgba(95,211,243,.35);
+}
+.xl-product h3{font-family:var(--xl-pix);font-size:15px;color:#fff;margin:16px 0 12px;line-height:1.8;}
+.xl-product-lead{font-size:14px;line-height:1.9;color:#bcd6fb;margin:0 0 16px;}
+.xl-product ul{list-style:none;padding:0;margin:0 0 22px;}
+.xl-product li{
+  position:relative;padding-left:18px;margin-bottom:8px;
+  font-size:13.5px;line-height:1.8;color:#a9c7f5;
+}
+.xl-product li::before{content:'▸';position:absolute;left:0;top:0;color:var(--xl-cyan);}
+.xl-product-cta{
+  display:inline-block;text-decoration:none;
+  font-family:var(--xl-mono);font-size:19px;letter-spacing:1px;color:#eaf7ff;
+  padding:9px 20px;border-radius:8px;
+  background:linear-gradient(180deg,#2f60c4,#1b3f8f);
+  border:2px solid #0b1b3a;
+  box-shadow:0 4px 0 #060b18,0 0 18px rgba(95,211,243,.25);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.xl-product-cta:hover{transform:translateY(-3px);box-shadow:0 7px 0 #060b18,0 0 26px rgba(95,211,243,.45);}
+.xl-product-cta.is-disabled{opacity:.5;cursor:not-allowed;box-shadow:none;}
+.xl-product-cta.is-disabled:hover{transform:none;}
+.xl-product.is-soon{border-style:dashed;}
+.xl-product.is-soon::before{opacity:.45;}
+
 /* ============ 响应式 ============ */
 @media (max-width:900px){
   /* 导航收进抽屉 */
@@ -635,6 +687,13 @@ main{max-width:var(--shell);margin:0 auto;padding:0 24px 40px;}
   .xl-card{height:300px;}
   .xl-card-title{font-size:12px;}
   .xl-card-desc{font-size:12.5px;line-height:1.7;}
+
+  /* 产品卡 */
+  .xl-product{flex:1 1 100%;max-width:100%;padding:22px 18px 20px;}
+  .xl-product h3{font-size:13px;margin:14px 0 10px;}
+  .xl-product-lead{font-size:13px;}
+  .xl-product li{font-size:13px;}
+  .xl-prose p{font-size:14px;line-height:1.95;}
 
   /* 语言条 */
   .xl-langrow{grid-template-columns:84px 1fr 50px;gap:8px;}

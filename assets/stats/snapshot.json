@@ -1,216 +1,50 @@
 {
-  "generatedAt": "2026-12-01T21:02:40.874Z",
-  "orgName": "Xili-AI",
+  "generatedAt": "2026-12-02T01:55:53.491Z",
   "org": {
     "login": "Xili-AI",
-    "name": "Xili-AI",
-    "description": "Explore ultimate performance",
     "followers": 3,
-    "publicRepos": 3,
     "createdAt": "2025-03-21T06:06:57Z"
-  },
-  "repos": [
-    {
-      "name": "Xili-Infrastructure-Docs",
-      "fullName": "Xili-AI/Xili-Infrastructure-Docs",
-      "description": "苏州矽励科技基础设施文档",
-      "private": true,
-      "fork": false,
-      "stars": 0,
-      "forks": 0,
-      "watchers": 0,
-      "issues": 0,
-      "sizeKb": 4,
-      "language": "",
-      "topics": [],
-      "license": "",
-      "createdAt": "2026-11-20T09:37:42Z",
-      "pushedAt": "2026-11-20T09:51:36Z",
-      "defaultBranch": "main",
-      "commits": 1,
-      "commitAuthors": 1
-    },
-    {
-      "name": "Xili-AI.github.io",
-      "fullName": "Xili-AI/Xili-AI.github.io",
-      "description": "",
-      "private": false,
-      "fork": false,
-      "stars": 0,
-      "forks": 0,
-      "watchers": 0,
-      "issues": 0,
-      "sizeKb": 988,
-      "language": "JavaScript",
-      "topics": [],
-      "license": "",
-      "createdAt": "2026-10-19T14:24:52Z",
-      "pushedAt": "2026-11-30T13:39:34Z",
-      "defaultBranch": "main",
-      "commits": 56,
-      "commitAuthors": 2
-    },
-    {
-      "name": "Xili-ReportRAG",
-      "fullName": "Xili-AI/Xili-ReportRAG",
-      "description": "矽励系列-质量部知识库管理系统",
-      "private": true,
-      "fork": false,
-      "stars": 2,
-      "forks": 0,
-      "watchers": 0,
-      "issues": 0,
-      "sizeKb": 604635,
-      "language": "Python",
-      "topics": [],
-      "license": "NOASSERTION",
-      "createdAt": "2026-04-27T10:16:41Z",
-      "pushedAt": "2026-12-01T11:05:42Z",
-      "defaultBranch": "main",
-      "commits": 116,
-      "commitAuthors": 3
-    },
-    {
-      "name": "XiLiServerSwitchManageSystem",
-      "fullName": "Xili-AI/XiLiServerSwitchManageSystem",
-      "description": "矽励系列-内网服务网关管理平台",
-      "private": false,
-      "fork": false,
-      "stars": 1,
-      "forks": 0,
-      "watchers": 0,
-      "issues": 0,
-      "sizeKb": 3561,
-      "language": "Vue",
-      "topics": [],
-      "license": "MIT",
-      "createdAt": "2026-10-27T13:52:10Z",
-      "pushedAt": "2026-10-27T13:57:24Z",
-      "defaultBranch": "main",
-      "commits": 1,
-      "commitAuthors": 1
-    },
-    {
-      "name": "AutoLabel",
-      "fullName": "Xili-AI/AutoLabel",
-      "description": "矽励系列-yolo自动标注（原金属粗糙度检测）",
-      "private": true,
-      "fork": false,
-      "stars": 0,
-      "forks": 0,
-      "watchers": 0,
-      "issues": 0,
-      "sizeKb": 171,
-      "language": "Python",
-      "topics": [],
-      "license": "",
-      "createdAt": "2026-09-26T07:37:10Z",
-      "pushedAt": "2026-09-26T07:38:15Z",
-      "defaultBranch": "main",
-      "commits": 1,
-      "commitAuthors": 1
-    },
-    {
-      "name": "XiLiDocument",
-      "fullName": "Xili-AI/XiLiDocument",
-      "description": "苏州矽励科技有限公司内部文档",
-      "private": true,
-      "fork": false,
-      "stars": 1,
-      "forks": 0,
-      "watchers": 0,
-      "issues": 0,
-      "sizeKb": 153,
-      "language": "",
-      "topics": [],
-      "license": "",
-      "createdAt": "2026-04-28T01:21:22Z",
-      "pushedAt": "2026-11-26T13:39:07Z",
-      "defaultBranch": "main",
-      "commits": 6,
-      "commitAuthors": 2
-    }
-  ],
-  "languages": {
-    "JavaScript": 99422,
-    "CSS": 56104,
-    "HTML": 139308,
-    "Python": 1918494,
-    "Vue": 900821,
-    "TypeScript": 138381,
-    "SCSS": 4100,
-    "Shell": 2139,
-    "Batchfile": 1162,
-    "PowerShell": 9959
   },
   "contributors": [
     {
       "login": "TomSunzzzx",
       "avatar": "https://avatars.githubusercontent.com/u/179244394?v=4",
-      "commits": 117,
-      "repos": [
-        "Xili-Infrastructure-Docs",
-        "Xili-AI.github.io",
-        "Xili-ReportRAG",
-        "XiLiServerSwitchManageSystem",
-        "AutoLabel",
-        "XiLiDocument"
-      ]
-    },
-    {
-      "login": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/in/15368?v=4",
-      "commits": 44,
-      "repos": [
-        "Xili-AI.github.io"
-      ]
-    },
-    {
-      "login": "ksing-23",
-      "avatar": "https://avatars.githubusercontent.com/u/108170364?v=4",
-      "commits": 13,
-      "repos": [
-        "Xili-ReportRAG"
-      ]
+      "commits": 96
     },
     {
       "login": "RealTapeL",
       "avatar": "https://avatars.githubusercontent.com/u/167164141?v=4",
-      "commits": 7,
-      "repos": [
-        "Xili-ReportRAG",
-        "XiLiDocument"
-      ]
+      "commits": 8
+    },
+    {
+      "login": "ksing-23",
+      "avatar": "https://avatars.githubusercontent.com/u/108170364?v=4",
+      "commits": 4
     },
     {
       "login": "Qyx070426",
       "avatar": "https://avatars.githubusercontent.com/u/266021858?v=4",
-      "commits": 0,
-      "repos": []
+      "commits": 0
     },
     {
       "login": "sc-collab",
       "avatar": "https://avatars.githubusercontent.com/u/187844999?v=4",
-      "commits": 0,
-      "repos": []
+      "commits": 0
     },
     {
       "login": "wyy-byte",
       "avatar": "https://avatars.githubusercontent.com/u/206524197?v=4",
-      "commits": 0,
-      "repos": []
+      "commits": 0
     },
     {
       "login": "xys44-swa",
       "avatar": "https://avatars.githubusercontent.com/u/244667471?v=4",
-      "commits": 0,
-      "repos": []
+      "commits": 0
     },
     {
       "login": "Zia-ZYH",
       "avatar": "https://avatars.githubusercontent.com/u/191321971?v=4",
-      "commits": 0,
-      "repos": []
+      "commits": 0
     }
   ]
 }

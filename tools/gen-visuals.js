@@ -90,8 +90,8 @@ function heroSvg(data) {
   const robot = dataUri(path.join(IMG, '3D.png'));
 
   const followers = (data.org && data.org.followers) || 0;
-  const repos = (data.repos || []).filter((r) => r.name !== '.github').length;
   const members = (data.contributors || []).length;
+  const since = data.org && data.org.createdAt ? new Date(data.org.createdAt).getFullYear() : null;
 
   const grid = [];
   for (let x = 0; x <= W; x += 50) grid.push(rect(x, 0, 1, H, 'rgba(95,211,243,.04)'));
@@ -146,7 +146,7 @@ ${text(500, 224, '视觉智能 · 大模型应用 · 让算法真正落地到产
 </g>
 <g class="badge b2">
   <rect x="420" y="250" width="122" height="30" rx="6" fill="#0f1e3c" stroke="#2f60c4" stroke-width="2"/>
-  ${text(481, 271, `📦 ${repos} Repos`, { size: 14, fill: '#cfe8ff', anchor: 'middle' })}
+  ${text(481, 271, since ? `📅 Since ${since}` : '📅 Active', { size: 14, fill: '#cfe8ff', anchor: 'middle' })}
 </g>
 <g class="badge b3">
   <rect x="554" y="250" width="138" height="30" rx="6" fill="#0f1e3c" stroke="#2f60c4" stroke-width="2"/>
@@ -166,7 +166,7 @@ ${text(500, 224, '视觉智能 · 大模型应用 · 让算法真正落地到产
  */
 
 function cpuSvg() {
-  const W = 520;
+  const W = 900;
   const H = 470;
   const logo = dataUri(path.join(IMG, 'logo.png'));
   const robot = dataUri(path.join(IMG, '3D.png'));
@@ -303,7 +303,8 @@ function cpuSvg() {
 <image x="${r2(dcx - 70)}" y="${r2(py + ph - 74)}" width="140" height="31" href="${logo}" xlink:href="${logo}"/>
 `;
 
-  return svgDoc(W, H, body, css);
+  // the chip art is drawn in a 520-wide space, centred inside the 900-wide banner
+  return svgDoc(W, H, `<g transform="translate(190,0)">${body}</g>`, css);
 }
 
 /* ==================================================== 3D contributors bar === */

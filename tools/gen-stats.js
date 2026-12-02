@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { collect } = require('./lib/github');
-const { renderMeta, renderRepos, renderLanguages, renderContributors } = require('./lib/render');
+const { renderContributors } = require('./lib/render');
 
 const REPO = path.resolve(__dirname, '..');
 // The org profile lives in the sibling Xili-AI/.github repository.
@@ -44,9 +44,6 @@ const log = (...a) => console.log('[stats]', ...a);
  * scripts, no HTML.
  */
 const SECTIONS = {
-  meta: '## 组织数据',
-  repos: '### 仓库',
-  languages: '### 语言分布',
   contributors: '### 成员贡献',
 };
 
@@ -91,9 +88,6 @@ async function main() {
   }
 
   const blocks = {
-    meta: renderMeta(data),
-    repos: renderRepos(data),
-    languages: renderLanguages(data),
     contributors: renderContributors(data),
   };
 
@@ -119,23 +113,25 @@ async function main() {
   log('asset cache stamp:', stamp);
 
   fs.mkdirSync(path.dirname(SNAPSHOT), { recursive: true });
-  fs.writeFileSync(
-    SNAPSHOT,
-    `${JSON.stringify(
-      { generatedAt: new Date().toISOString(), orgName: ORG, ...data },
-      null,
-      2
-    )}\n`,
-    'utf8'
-  );
+  const publicSnapshot = {
+    generatedAt: new Date().toISOString(),
+    org: {
+      login: data.org.login,
+      followers: data.org.followers,
+      createdAt: data.org.createdAt,
+    },
+    contributors: data.contributors.map((c) => ({
+      login: c.login,
+      avatar: c.avatar,
+      commits: c.commits,
+    })),
+  };
+  fs.writeFileSync(SNAPSHOT, JSON.stringify(publicSnapshot, null, 2) + '\n', 'utf8');
   log('snapshot written ->', path.relative(REPO, SNAPSHOT));
 
   log('summary:', {
-    repos: data.repos.length,
-    private: data.repos.filter((r) => r.private).length,
     members: data.contributors.length,
     commits: data.contributors.reduce((s, c) => s + c.commits, 0),
-    languages: Object.keys(data.languages).length,
   });
 }
 

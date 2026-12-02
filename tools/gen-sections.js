@@ -4,10 +4,8 @@
 /**
  * Renders the org profile README sections as self-contained animated SVGs.
  *
- * The README itself stays pure Markdown; every section is an SVG image
- * referenced with ![](url). The browser renders the SVG's own CSS
- * keyframes and SMIL, so the profile animates without any HTML in the
- * README.
+ * The README stays pure Markdown; every section is an SVG image referenced
+ * with ![](url). Nothing here names a repository or a technology stack.
  *
  *   node tools/gen-sections.js
  */
@@ -26,211 +24,164 @@ const {
 const REPO = path.resolve(__dirname, '..');
 const VIS = path.join(REPO, 'assets', 'vis');
 const IMG = path.join(REPO, 'assets', 'image');
-const SNAPSHOT = path.join(REPO, 'assets', 'stats', 'snapshot.json');
 
-const W = 900;            // matches the README column width
+const W = 900;
 const logo = dataUri(path.join(IMG, 'logo.png'));
-const robot = dataUri(path.join(IMG, '3D.png'));
 
 const CSS = `
 .panel{animation:pnl 3.6s ease-in-out infinite;}
 @keyframes pnl{0%,100%{filter:brightness(.82)}50%{filter:brightness(1.18)}}
 .chiplist{animation:cp 3.6s ease-in-out infinite;}
 @keyframes cp{0%,100%{opacity:.6}50%{opacity:1}}
-.glowdot{animation:gd 3.6s ease-in-out infinite;}
-@keyframes gd{0%,100%{opacity:.3}50%{opacity:1}}
-.scan{animation:sc 4.2s linear infinite;}
-@keyframes sc{0%{transform:translateX(-40px)}100%{transform:translateX(40px)}}
 `;
 
 /* ================================================================ about === */
 
 function aboutSvg() {
-  const H = 452;
-  const dirs = [
-    ['👁 视觉智能', '图像 / 视频理解、目标检测与分割、OCR、视觉大模型微调与评测，服务真实场景下的感知与标注需求。'],
-    ['🧠 大模型应用', '以 RAG 为核心的知识库工程、实体与关系抽取、智能体编排、模型微调与推理加速，把模型能力转化为业务生产力。'],
-    ['⚙ 工程交付', '数据治理、标注流水线、服务端架构与可观测性，交付稳定、可维护、可扩展的端到端系统。'],
+  const H = 540;
+  const pillars = [
+    ['👁 视觉智能', '让机器看懂产品与缺陷：识别外观、尺寸与装配状态，把人工目检的判断标准变成可重复执行的检测能力。'],
+    ['🧠 知识工程', '让经验变成可查可用的知识：把分散的报告与文档整理成结构化的知识，使历史问题与对策随时可被找到。'],
+    ['🎯 决策辅助', '让判断有据可依：在根因分析、对策选择与报告撰写环节提供建议，并给出可追溯的依据来源。'],
   ];
 
   let body = COMMON_DEFS + backdrop(W, H);
   body += sectionTitle(W / 2, 52, 'ABOUT US', '苏州矽励科技有限公司 · Silicon Insight Technology');
 
-  // intro paragraph
-  const intro = paragraph(70, 108,
-    '我们把计算机视觉的前沿能力与大语言模型的推理能力相结合，用工程化方法把它们沉淀为可交付、可落地的产品系统。',
-    W - 140, { size: 14.5, fill: '#bcd6fb' });
-  body += intro.svg;
+  const p1 = paragraph(70, 116,
+    '苏州矽励科技有限公司（Silicon Insight Technology）是一家面向先进制造业的智能软件公司。我们把计算机视觉与大模型两类能力结合起来，帮助制造企业在质量、工艺与研发环节沉淀知识、提升判断效率。',
+    W - 140, { size: 14, fill: '#bcd6fb' });
+  body += p1.svg;
 
-  // three direction cards
-  const cw = 240;
-  const gap = 22;
+  const p2 = paragraph(70, 116 + p1.height + 14,
+    '在半导体与电子制造现场，最有价值的信息往往散落在质量报告、邮件、图纸和工程师个人的经验里。我们做的事情，就是把这些经验整理成可检索、可追溯、可复用的组织资产。',
+    W - 140, { size: 14, fill: '#bcd6fb' });
+  body += p2.svg;
+
+  const cy = 116 + p1.height + 14 + p2.height + 26;
+  const cw = 246;
+  const gap = 20;
   const x0 = (W - (cw * 3 + gap * 2)) / 2;
-  const cy = 168;
-  const ch = 210;
+  const ch = 172;
 
-  dirs.forEach((d, i) => {
+  pillars.forEach((p, i) => {
     const x = x0 + i * (cw + gap);
-    const delay = (i * 0.45).toFixed(2);
-    body += `<g class="panel" style="animation-delay:${delay}s">`;
+    body += `<g class="panel" style="animation-delay:${(i * 0.45).toFixed(2)}s">`;
     body += panel(x, cy, cw, ch, { fill: 'url(#panelG)', stroke: '#2b4a86', accent: '#5fd3f3' });
-    body += text(x + 22, cy + 40, d[0], { size: 15, fill: '#fff', family: FONT_MONO, ls: '1' });
-    const p = paragraph(x + 22, cy + 74, d[1], cw - 44, { size: 13, fill: '#a9c7f5' });
-    body += p.svg;
+    body += text(x + 20, cy + 38, p[0], { size: 14, fill: '#fff', family: FONT_MONO, ls: '1' });
+    const pp = paragraph(x + 20, cy + 66, p[1], cw - 40, { size: 12.5, fill: '#a9c7f5' });
+    body += pp.svg;
     body += '</g>';
   });
 
-  body += rect(70, cy + ch + 30, W - 140, 2, '#1d3567');
-  body += text(W / 2, cy + ch + 58, '核心能力：LLM · 知识图谱 · 向量检索 · 计算机视觉 · 标注流水线',
-    { size: 14, fill: '#6d8ec2', anchor: 'middle', family: FONT_MONO });
+  body += rect(70, cy + ch + 26, W - 140, 2, '#1d3567');
+  body += text(W / 2, cy + ch + 54, '面向先进制造业 · 视觉智能 + 大模型应用 · 苏州',
+    { size: 13, fill: '#6d8ec2', anchor: 'middle', family: FONT_MONO });
 
   return svgDoc(W, H, body, CSS);
 }
 
-/* ============================================================== projects === */
+/* ============================================================= products === */
 
-function projectsSvg() {
-  const cw = 400;
+function productsSvg() {
+  const H = 452;
+  const cw = 386;
   const gap = 24;
   const x0 = (W - (cw * 2 + gap)) / 2;
-  const cy = 104;             // below the section title
-  const ch = 340;
+  const cy = 96;
+  const ch = 300;
 
-  const projects = [
+  const products = [
     {
-      name: 'Xili-ReportRAG',
-      desc: '质量部知识库管理系统。基于 LLM + 向量检索 + 知识图谱，从 8D 质量报告中抽取实体与关系，支持混合检索、RAG 流式问答与 AI 根因推理。',
-      stack: ['Python', 'Flask', 'MySQL', 'Qdrant', 'Neo4j', 'Qwen3-VL', 'MinerU', 'Vue 3', 'TypeScript', 'Naive UI', 'ECharts', 'uv', 'Docker'],
+      tag: '质量 · 知识管理',
+      name: '质量知识中枢',
+      lead: '把质量报告变成可检索、可追溯的组织知识。',
+      items: [
+        '历史报告统一接入，按问题、产品与对策归类',
+        '一句话提问，直接得到结论与原始依据',
+        '用文字或图片找同类问题，跨越年份与文档',
+        '按标准结构起草报告初稿',
+      ],
+      cta: '在线体验',
+      soon: false,
     },
     {
-      name: 'AutoLabel',
-      desc: '桌面端自动标注 / 模型训练工具。覆盖预训练权重加载、数据集准备、自动标注、模型训练与训练曲线查看的完整闭环，配套 Labelme 标注规范。',
-      stack: ['Python', 'tkinter', 'YOLO', 'PyTorch', 'OpenCV', 'scikit-learn', 'TensorBoard', 'Labelme', 'numpy', 'pandas', 'uv'],
+      tag: '视觉 · 数据工程',
+      name: '视觉标注工坊',
+      lead: '面向视觉数据集的生产与训练工作台。',
+      items: [
+        '模型先给出预标注，人工只做确认与修正',
+        '样本、标签与训练记录统一管理，可回溯版本',
+        '训练过程与效果直观可见，减少反复试错',
+      ],
+      cta: '即将开放',
+      soon: true,
     },
   ];
 
-  const chipTop = cy + 222;
-  const chipMax = cw - 44;
-
-  // measure the chip rows first so the card can be sized to fit them
-  let maxChipH = 0;
-  projects.forEach((p) => {
-    const r = chipRow(0, 0, p.stack, chipMax, { size: 11 });
-    maxChipH = Math.max(maxChipH, r.height);
-  });
-  const cardH = Math.max(ch, chipTop - cy + maxChipH + 26);
-
-  const bannerY = cy + cardH + 30;
-  const H = bannerY + 78 + 56;
-
   let body = COMMON_DEFS + backdrop(W, H);
-  body += sectionTitle(W / 2, 46, 'PROJECTS', '官网版本支持 3D 悬停交互');
+  body += sectionTitle(W / 2, 46, 'PRODUCTS', '我们在做的东西');
 
-  projects.forEach((p, i) => {
+  products.forEach((p, i) => {
     const x = x0 + i * (cw + gap);
-    const delay = (i * 0.5).toFixed(2);
-    body += `<g class="panel" style="animation-delay:${delay}s">`;
-    body += panel(x, cy, cw, cardH, { fill: 'url(#cardG)', stroke: '#3a5b93' });
-    // private badge
-    body += rect(x + 22, cy + 20, 104, 22, 'rgba(255,196,61,.12)', 'rx="11" stroke="rgba(255,196,61,.45)" stroke-width="1"');
-    body += text(x + 74, cy + 36, '🔒 PRIVATE', { size: 11, fill: '#ffd479', anchor: 'middle', family: FONT_MONO });
-    body += heading(x + 22, cy + 82, p.name, { size: 16, fill: '#fff' });
-    const d = paragraph(x + 22, cy + 112, p.desc, cw - 44, { size: 13, fill: '#a9c7f5' });
-    body += d.svg;
-    body += line(x + 22, cy + 196, x + cw - 22, cy + 196, '#1d3567', 'stroke-width="1"');
-    body += text(x + 22, cy + 216, 'STACK', { size: 11, fill: '#6d8ec2', family: FONT_MONO, ls: '1' });
-    const cr = chipRow(x + 22, chipTop, p.stack, chipMax, { size: 11 });
-    body += cr.svg;
+    body += `<g class="panel" style="animation-delay:${(i * 0.5).toFixed(2)}s">`;
+    body += panel(x, cy, cw, ch, {
+      fill: 'url(#cardG)', stroke: p.soon ? '#2f60c4' : '#3a5b93', dash: p.soon ? 'stroke-dasharray="7 5"' : '',
+    });
+    const c = chip(x + 22, cy + 20, p.tag, { size: 11 });
+    body += c.svg;
+    body += heading(x + 22, cy + 66, p.name, { size: 15, fill: '#fff' });
+    body += text(x + 22, cy + 92, p.lead, { size: 12.5, fill: '#8fb3e8' });
+    let ly = cy + 122;
+    p.items.forEach((it) => {
+      body += text(x + 22, ly, '▸', { size: 11, fill: '#5fd3f3' });
+      const w = paragraph(x + 38, ly, it, cw - 60, { size: 12.5, fill: '#a9c7f5' });
+      body += w.svg;
+      ly += w.height + 6;
+    });
+    const ctaY = cy + ch - 44;
+    body += rect(x + 22, ctaY, 132, 32, p.soon ? 'rgba(47,96,196,.18)' : '#2f60c4', 'rx="8" stroke="' + (p.soon ? '#2f60c4' : '#0b1b3a') + '" stroke-width="2"');
+    body += text(x + 88, ctaY + 21, p.cta, { size: 12, fill: '#eaf7ff', anchor: 'middle', family: FONT_MONO });
     body += '</g>';
   });
-
-  // full-width roadmap banner
-  const by = bannerY;
-  body += `<g class="panel">`;
-  body += panel(60, by, W - 120, 78, {
-    fill: 'url(#panelG)', stroke: '#2f60c4', dash: 'stroke-dasharray="7 5"',
-  });
-  body += rect(84, by + 16, 118, 22, 'rgba(124,92,255,.14)', 'rx="11" stroke="rgba(124,92,255,.45)" stroke-width="1"');
-  body += text(143, by + 32, '🚧 IN PROGRESS', { size: 11, fill: '#c3b0ff', anchor: 'middle', family: FONT_MONO });
-  body += heading(84, by + 62, 'MORE IN THE PIPELINE', { size: 13, fill: '#fff' });
-  const cr2 = chipRow(430, by + 20, ['Multimodal Eval', 'Vision Agent', 'LLM Serving', 'Data Platform'], W - 500, { size: 11.5 });
-  body += cr2.svg;
-  body += '</g>';
 
   return svgDoc(W, H, body, CSS);
 }
 
-/* ================================================================= stack === */
+/* ========================================================== capabilities === */
 
-function stackSvg() {
-  const H = 414;
-  const rows = [
-    ['后端', 'Python 3.10+ · Flask · FastAPI · SQLAlchemy · Gunicorn'],
-    ['数据', 'MySQL · Qdrant · Neo4j'],
-    ['模型', 'LLM（OpenAI 兼容协议）· Qwen3-VL-Embedding · PyTorch · MinerU · Stirling-PDF'],
-    ['视觉', 'ultralytics YOLO · OpenCV · scikit-learn · TensorBoard'],
-    ['前端', 'Vue 3 · TypeScript · Vite · Naive UI · Pinia · ECharts'],
-    ['桌面端', 'tkinter · Labelme'],
-    ['工程', 'uv · Docker · pytest · GitHub Actions'],
+function capabilitiesSvg() {
+  const caps = [
+    ['🖼 图像理解', '识别缺陷、读取图纸与仪表，把只能靠人眼判断的内容变成可计算的信号。'],
+    ['🔎 语义检索', '理解问题本身的意思，把散落在不同文档里的同类问题找齐。'],
+    ['🕸 关系梳理', '把产品、问题、原因与对策之间的关联整理清楚，可顺着线索向下追查。'],
+    ['💬 问答与推理', '在组织自己的资料范围内作答，给出结论的同时标注依据。'],
+    ['📄 文档产出', '按标准结构整理已有信息，形成可编辑、可导出的文档初稿。'],
+    ['⚙ 系统交付', '从数据接入、权限与审计到长期运维，交付可持续使用的系统。'],
   ];
 
-  let body = COMMON_DEFS + backdrop(W, H);
-  body += sectionTitle(W / 2, 48, 'TECH STACK', '从数据到模型，从服务到交付');
-
-  const y0 = 116;
-  const rh = 38;
-  rows.forEach((r, i) => {
-    const y = y0 + i * rh;
-    const delay = (i * 0.22).toFixed(2);
-    body += `<g class="panel" style="animation-delay:${delay}s">`;
-    body += rect(60, y, W - 120, rh - 8, 'rgba(19,36,73,.55)', 'rx="8" stroke="#1d3567" stroke-width="1"');
-    body += rect(60, y, 6, rh - 8, '#5fd3f3', 'rx="3" opacity=".9"');
-    body += text(84, y + 21, r[0], { size: 13, fill: '#5fd3f3', family: FONT_MONO, ls: '1' });
-    body += text(180, y + 21, r[1], { size: 13, fill: '#cfe8ff', family: FONT_BODY });
-    body += '</g>';
-  });
-
-  return svgDoc(W, H, body, CSS);
-}
-
-/* ================================================================= stats === */
-
-function statsSvg(data) {
-  const repos = (data.repos || []).filter((r) => r.name !== '.github');
-  const langs = Object.entries(data.languages || {}).sort((a, b) => b[1] - a[1]);
-  const rowH = 66;
-  const langRows = langs.slice(0, 6);
-  const H = 108 + repos.length * (rowH + 12) + langRows.length * 28 + 48;
+  const cw = 246;
+  const ch = 112;
+  const gapX = 20;
+  const gapY = 18;
+  const H = 96 + ch * 2 + gapY + 60;
+  const x0 = (W - (cw * 3 + gapX * 2)) / 2;
+  const y0 = 96;
 
   let body = COMMON_DEFS + backdrop(W, H);
-  body += sectionTitle(W / 2, 48, 'STATS', '数据由 GitHub REST API 直读生成');
+  body += sectionTitle(W / 2, 46, 'CAPABILITY', '我们的能力边界');
 
-  // repo rows
-  const cy = 112;
-  repos.forEach((r, i) => {
-    const y = cy + i * (rowH + 12);
-    const delay = (i * 0.25).toFixed(2);
-    body += `<g class="panel" style="animation-delay:${delay}s">`;
-    body += panel(60, y, W - 120, rowH, { fill: 'url(#panelG)', stroke: '#2b4a86' });
-    body += text(84, y + 28, r.private ? '🔒' : '🌐', { size: 14 });
-    body += text(106, y + 28, r.name, { size: 14, fill: '#fff', family: FONT_MONO });
-    const d = paragraph(106, y + 50, r.description || '—', W - 240, { size: 12, fill: '#8fb3e8' });
-    body += d.svg;
-    const met = `commits ${kfmt(r.commits || 0)}  ·  ★ ${kfmt(r.stars || 0)}  ·  ⑂ ${kfmt(r.forks || 0)}  ·  ${r.language || '—'}`;
-    body += text(W - 76, y + 28, met, { size: 11, fill: '#6d8ec2', anchor: 'end', family: FONT_MONO });
+  caps.forEach((c, i) => {
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    const x = x0 + col * (cw + gapX);
+    const y = y0 + row * (ch + gapY);
+    body += `<g class="panel" style="animation-delay:${(i * 0.22).toFixed(2)}s">`;
+    body += panel(x, y, cw, ch, { fill: 'url(#panelG)', stroke: '#24467f' });
+    body += text(x + 18, y + 34, c[0], { size: 13.5, fill: '#fff', family: FONT_MONO });
+    const p = paragraph(x + 18, y + 58, c[1], cw - 36, { size: 12, fill: '#a9c7f5' });
+    body += p.svg;
     body += '</g>';
-  });
-
-  // language bars
-  const ly = cy + repos.length * (rowH + 12) + 10;
-  const total = langs.reduce((s, e) => s + e[1], 0) || 1;
-  body += text(60, ly, 'LANGUAGES', { size: 11, fill: '#6d8ec2', family: FONT_MONO, ls: '1' });
-  langRows.forEach((l, i) => {
-    const y = ly + 16 + i * 28;
-    const pct = l[1] / total;
-    body += text(60, y + 11, l[0], { size: 12, fill: '#cfe8ff', family: FONT_MONO });
-    body += bar(190, y, 560, 12, pct);
-    body += text(768, y + 11, `${(pct * 100).toFixed(1)}%`, { size: 12, fill: '#7f9fd4', family: FONT_MONO });
   });
 
   return svgDoc(W, H, body, CSS);
@@ -239,44 +190,37 @@ function statsSvg(data) {
 /* ============================================================== contact === */
 
 function contactSvg() {
-  const H = 276;
+  const H = 300;
   let body = COMMON_DEFS + backdrop(W, H);
-  body += sectionTitle(W / 2, 48, 'CONTACT', '保持连接');
+  body += sectionTitle(W / 2, 46, 'CONTACT', '保持连接');
 
   const roles = [
-    ['👁 视觉算法', '检测 / 分割 / 视觉大模型'],
-    ['🧠 大模型应用', '知识库工程 / RAG / 微调'],
-    ['🛠 全栈工程', '平台架构 / 数据管线'],
+    ['🏭 制造现场', '质量、工艺与检测环节的智能化改造'],
+    ['🧪 技术合作', '视觉与大模型方向的联合验证与共建'],
+    ['🤝 加入我们', '视觉算法、大模型应用与全栈工程'],
   ];
-  const cw = 240;
-  const gap = 22;
+  const cw = 246;
+  const gap = 20;
   const x0 = (W - (cw * 3 + gap * 2)) / 2;
   roles.forEach((r, i) => {
     const x = x0 + i * (cw + gap);
-    const delay = (i * 0.4).toFixed(2);
-    body += `<g class="panel" style="animation-delay:${delay}s">`;
-    body += panel(x, 112, cw, 74, { fill: 'url(#panelG)', stroke: '#2b4a86' });
-    body += text(x + 20, 140, r[0], { size: 14, fill: '#fff', family: FONT_MONO });
-    body += text(x + 20, 166, r[1], { size: 12, fill: '#8fb3e8' });
+    body += `<g class="panel" style="animation-delay:${(i * 0.4).toFixed(2)}s">`;
+    body += panel(x, 96, cw, 84, { fill: 'url(#panelG)', stroke: '#2b4a86' });
+    body += text(x + 18, 126, r[0], { size: 13.5, fill: '#fff', family: FONT_MONO });
+    const p = paragraph(x + 18, 150, r[1], cw - 36, { size: 11.5, fill: '#8fb3e8' });
+    body += p.svg;
     body += '</g>';
   });
 
-  // contact buttons
-  const by = 206;
-  const btns = [
-    ['GitHub', 'https://github.com/Xili-AI'],
-    ['组织主页', 'https://github.com/Xili-AI/.github'],
-    ['官网', 'https://xili-ai.github.io/'],
-  ];
-  let bx = W / 2 - 250;
+  const by = 208;
+  const btns = ['GitHub', '组织主页', 'Email'];
+  let bx = W / 2 - 240;
   btns.forEach((b, i) => {
-    const w = 150;
-    const delay = (i * 0.3).toFixed(2);
-    body += `<g class="chiplist" style="animation-delay:${delay}s">`;
-    body += rect(bx, by, w, 34, '#0f1e3c', 'rx="7" stroke="#2f60c4" stroke-width="2"');
-    body += text(bx + w / 2, by + 23, b[0], { size: 13, fill: '#cfe8ff', anchor: 'middle', family: FONT_MONO });
+    body += `<g class="chiplist" style="animation-delay:${(i * 0.3).toFixed(2)}s">`;
+    body += rect(bx, by, 140, 34, '#0f1e3c', 'rx="7" stroke="#2f60c4" stroke-width="2"');
+    body += text(bx + 70, by + 23, b, { size: 12, fill: '#cfe8ff', anchor: 'middle', family: FONT_MONO });
     body += '</g>';
-    bx += w + 25;
+    bx += 160;
   });
 
   return svgDoc(W, H, body, CSS);
@@ -285,17 +229,12 @@ function contactSvg() {
 /* ================================================================= main === */
 
 function main() {
-  const data = fs.existsSync(SNAPSHOT)
-    ? JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'))
-    : { org: {}, repos: [], contributors: [], languages: {} };
-
   fs.mkdirSync(VIS, { recursive: true });
 
   const out = {
     'about.svg': aboutSvg(),
-    'projects.svg': projectsSvg(),
-    'stack.svg': stackSvg(),
-    'stats.svg': statsSvg(data),
+    'products.svg': productsSvg(),
+    'capabilities.svg': capabilitiesSvg(),
     'contact.svg': contactSvg(),
   };
 
