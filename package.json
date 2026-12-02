@@ -12,7 +12,8 @@
     "build": "npm run stats:offline && npm run visuals && npm run sections && npm run stamp && npm run preview",
     "sections": "node tools/gen-sections.js",
     "check": "node tools/check-visuals.js",
-    "stamp": "node tools/stamp-visuals.js"
+    "stamp": "node tools/stamp-visuals.js",
+    "serve": "node tools/serve.js"
   },
   "dependencies": {
     "marked": "^18.1.1"

@@ -18,7 +18,7 @@ GitHub 的 markdown 净化器不允许在 README 里写样式块、行内样式�
 | 路径 | 说明 |
 | --- | --- |
 | `index.html` | 官网首页：Hero、公司介绍、产品、能力、团队成员、联系 |
-| `rag.html` | 产品页：质量知识中枢的介绍 + 纯前端在线 Demo |
+| `rag.html` | 产品页：矽励知识库管理系统的介绍 + 纯前端在线 Demo |
 | `assets/css/site.css` | 官网样式（赛博像素风） |
 | `assets/css/rag.css` | 产品页与 Demo 样式（Demo 为独立的企业级界面风格） |
 | `assets/js/site.js` | 渲染 Hero 徽章与成员柱状图 |

@@ -38,45 +38,43 @@ const CSS = `
 /* ================================================================ about === */
 
 function aboutSvg() {
-  const H = 540;
-  const pillars = [
-    ['👁 视觉智能', '让机器看懂产品与缺陷：识别外观、尺寸与装配状态，把人工目检的判断标准变成可重复执行的检测能力。'],
-    ['🧠 知识工程', '让经验变成可查可用的知识：把分散的报告与文档整理成结构化的知识，使历史问题与对策随时可被找到。'],
-    ['🎯 决策辅助', '让判断有据可依：在根因分析、对策选择与报告撰写环节提供建议，并给出可追溯的依据来源。'],
+  const H = 452;
+  const dirs = [
+    ['👁 视觉智能', '图像 / 视频理解、目标检测与分割、OCR、视觉大模型微调与评测，服务真实场景下的感知与标注需求。'],
+    ['🧠 大模型应用', '以 RAG 为核心的知识库工程、实体与关系抽取、智能体编排、模型微调与推理加速，把模型能力转化为业务生产力。'],
+    ['⚙ 工程交付', '数据治理、标注流水线、服务端架构与可观测性，交付稳定、可维护、可扩展的端到端系统。'],
   ];
 
   let body = COMMON_DEFS + backdrop(W, H);
-  body += sectionTitle(W / 2, 52, 'ABOUT US', '苏州矽励科技有限公司 · Silicon Insight Technology');
+  body += sectionTitle(W / 2, 52, 'ABOUT US');
 
-  const p1 = paragraph(70, 116,
-    '苏州矽励科技有限公司（Silicon Insight Technology）是一家面向先进制造业的智能软件公司。我们把计算机视觉与大模型两类能力结合起来，帮助制造企业在质量、工艺与研发环节沉淀知识、提升判断效率。',
-    W - 140, { size: 14, fill: '#bcd6fb' });
-  body += p1.svg;
+  // intro paragraph
+  const intro = paragraph(70, 108,
+    '我们把计算机视觉的前沿能力与大语言模型的推理能力相结合，用工程化方法把它们沉淀为可交付、可落地的产品系统。',
+    W - 140, { size: 14.5, fill: '#bcd6fb' });
+  body += intro.svg;
 
-  const p2 = paragraph(70, 116 + p1.height + 14,
-    '在半导体与电子制造现场，最有价值的信息往往散落在质量报告、邮件、图纸和工程师个人的经验里。我们做的事情，就是把这些经验整理成可检索、可追溯、可复用的组织资产。',
-    W - 140, { size: 14, fill: '#bcd6fb' });
-  body += p2.svg;
-
-  const cy = 116 + p1.height + 14 + p2.height + 26;
-  const cw = 246;
-  const gap = 20;
+  // three direction cards
+  const cw = 240;
+  const gap = 22;
   const x0 = (W - (cw * 3 + gap * 2)) / 2;
-  const ch = 172;
+  const cy = 168;
+  const ch = 210;
 
-  pillars.forEach((p, i) => {
+  dirs.forEach((d, i) => {
     const x = x0 + i * (cw + gap);
-    body += `<g class="panel" style="animation-delay:${(i * 0.45).toFixed(2)}s">`;
+    const delay = (i * 0.45).toFixed(2);
+    body += `<g class="panel" style="animation-delay:${delay}s">`;
     body += panel(x, cy, cw, ch, { fill: 'url(#panelG)', stroke: '#2b4a86', accent: '#5fd3f3' });
-    body += text(x + 20, cy + 38, p[0], { size: 14, fill: '#fff', family: FONT_MONO, ls: '1' });
-    const pp = paragraph(x + 20, cy + 66, p[1], cw - 40, { size: 12.5, fill: '#a9c7f5' });
-    body += pp.svg;
+    body += text(x + 22, cy + 40, d[0], { size: 15, fill: '#fff', family: FONT_MONO, ls: '1' });
+    const p = paragraph(x + 22, cy + 74, d[1], cw - 44, { size: 13, fill: '#a9c7f5' });
+    body += p.svg;
     body += '</g>';
   });
 
-  body += rect(70, cy + ch + 26, W - 140, 2, '#1d3567');
-  body += text(W / 2, cy + ch + 54, '面向先进制造业 · 视觉智能 + 大模型应用 · 苏州',
-    { size: 13, fill: '#6d8ec2', anchor: 'middle', family: FONT_MONO });
+  body += rect(70, cy + ch + 30, W - 140, 2, '#1d3567');
+  body += text(W / 2, cy + ch + 58, '核心能力：LLM · 知识图谱 · 向量检索 · 计算机视觉 · 标注流水线',
+    { size: 14, fill: '#6d8ec2', anchor: 'middle', family: FONT_MONO });
 
   return svgDoc(W, H, body, CSS);
 }
@@ -87,14 +85,13 @@ function productsSvg() {
   const H = 452;
   const cw = 386;
   const gap = 24;
-  const x0 = (W - (cw * 2 + gap)) / 2;
   const cy = 96;
   const ch = 300;
 
   const products = [
     {
-      tag: '质量 · 知识管理',
-      name: '质量知识中枢',
+      tag: '矽励系列 · 知识管理',
+      name: '矽励知识库管理系统',
       lead: '把质量报告变成可检索、可追溯的组织知识。',
       items: [
         '历史报告统一接入，按问题、产品与对策归类',
@@ -105,22 +102,14 @@ function productsSvg() {
       cta: '在线体验',
       soon: false,
     },
-    {
-      tag: '视觉 · 数据工程',
-      name: '视觉标注工坊',
-      lead: '面向视觉数据集的生产与训练工作台。',
-      items: [
-        '模型先给出预标注，人工只做确认与修正',
-        '样本、标签与训练记录统一管理，可回溯版本',
-        '训练过程与效果直观可见，减少反复试错',
-      ],
-      cta: '即将开放',
-      soon: true,
-    },
   ];
 
+  // centre however many products exist (more will be added later)
+  const totalW = products.length * cw + (products.length - 1) * gap;
+  const x0 = (W - totalW) / 2;
+
   let body = COMMON_DEFS + backdrop(W, H);
-  body += sectionTitle(W / 2, 46, 'PRODUCTS', '我们在做的东西');
+  body += sectionTitle(W / 2, 46, 'PRODUCTS');
 
   products.forEach((p, i) => {
     const x = x0 + i * (cw + gap);
@@ -148,79 +137,26 @@ function productsSvg() {
   return svgDoc(W, H, body, CSS);
 }
 
-/* ========================================================== capabilities === */
-
-function capabilitiesSvg() {
-  const caps = [
-    ['🖼 图像理解', '识别缺陷、读取图纸与仪表，把只能靠人眼判断的内容变成可计算的信号。'],
-    ['🔎 语义检索', '理解问题本身的意思，把散落在不同文档里的同类问题找齐。'],
-    ['🕸 关系梳理', '把产品、问题、原因与对策之间的关联整理清楚，可顺着线索向下追查。'],
-    ['💬 问答与推理', '在组织自己的资料范围内作答，给出结论的同时标注依据。'],
-    ['📄 文档产出', '按标准结构整理已有信息，形成可编辑、可导出的文档初稿。'],
-    ['⚙ 系统交付', '从数据接入、权限与审计到长期运维，交付可持续使用的系统。'],
-  ];
-
-  const cw = 246;
-  const ch = 112;
-  const gapX = 20;
-  const gapY = 18;
-  const H = 96 + ch * 2 + gapY + 60;
-  const x0 = (W - (cw * 3 + gapX * 2)) / 2;
-  const y0 = 96;
-
-  let body = COMMON_DEFS + backdrop(W, H);
-  body += sectionTitle(W / 2, 46, 'CAPABILITY', '我们的能力边界');
-
-  caps.forEach((c, i) => {
-    const col = i % 3;
-    const row = Math.floor(i / 3);
-    const x = x0 + col * (cw + gapX);
-    const y = y0 + row * (ch + gapY);
-    body += `<g class="panel" style="animation-delay:${(i * 0.22).toFixed(2)}s">`;
-    body += panel(x, y, cw, ch, { fill: 'url(#panelG)', stroke: '#24467f' });
-    body += text(x + 18, y + 34, c[0], { size: 13.5, fill: '#fff', family: FONT_MONO });
-    const p = paragraph(x + 18, y + 58, c[1], cw - 36, { size: 12, fill: '#a9c7f5' });
-    body += p.svg;
-    body += '</g>';
-  });
-
-  return svgDoc(W, H, body, CSS);
-}
-
 /* ============================================================== contact === */
 
 function contactSvg() {
-  const H = 300;
+  const H = 210;
   let body = COMMON_DEFS + backdrop(W, H);
-  body += sectionTitle(W / 2, 46, 'CONTACT', '保持连接');
+  body += sectionTitle(W / 2, 46, 'CONTACT');
 
-  const roles = [
-    ['🏭 制造现场', '质量、工艺与检测环节的智能化改造'],
-    ['🧪 技术合作', '视觉与大模型方向的联合验证与共建'],
-    ['🤝 加入我们', '视觉算法、大模型应用与全栈工程'],
-  ];
-  const cw = 246;
+  const btns = ['GitHub', '组织主页'];
+  const bw = 140;
   const gap = 20;
-  const x0 = (W - (cw * 3 + gap * 2)) / 2;
-  roles.forEach((r, i) => {
-    const x = x0 + i * (cw + gap);
-    body += `<g class="panel" style="animation-delay:${(i * 0.4).toFixed(2)}s">`;
-    body += panel(x, 96, cw, 84, { fill: 'url(#panelG)', stroke: '#2b4a86' });
-    body += text(x + 18, 126, r[0], { size: 13.5, fill: '#fff', family: FONT_MONO });
-    const p = paragraph(x + 18, 150, r[1], cw - 36, { size: 11.5, fill: '#8fb3e8' });
-    body += p.svg;
-    body += '</g>';
-  });
+  const total = btns.length * bw + (btns.length - 1) * gap;
+  let bx = (W - total) / 2;
+  const by = 100;
 
-  const by = 208;
-  const btns = ['GitHub', '组织主页', 'Email'];
-  let bx = W / 2 - 240;
   btns.forEach((b, i) => {
     body += `<g class="chiplist" style="animation-delay:${(i * 0.3).toFixed(2)}s">`;
-    body += rect(bx, by, 140, 34, '#0f1e3c', 'rx="7" stroke="#2f60c4" stroke-width="2"');
-    body += text(bx + 70, by + 23, b, { size: 12, fill: '#cfe8ff', anchor: 'middle', family: FONT_MONO });
+    body += rect(bx, by, bw, 34, '#0f1e3c', 'rx="7" stroke="#2f60c4" stroke-width="2"');
+    body += text(bx + bw / 2, by + 23, b, { size: 12, fill: '#cfe8ff', anchor: 'middle', family: FONT_MONO });
     body += '</g>';
-    bx += 160;
+    bx += bw + gap;
   });
 
   return svgDoc(W, H, body, CSS);
@@ -234,7 +170,6 @@ function main() {
   const out = {
     'about.svg': aboutSvg(),
     'products.svg': productsSvg(),
-    'capabilities.svg': capabilitiesSvg(),
     'contact.svg': contactSvg(),
   };
 

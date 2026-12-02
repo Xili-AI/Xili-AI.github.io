@@ -7,6 +7,7 @@
 <meta name="description" content="苏州矽励科技有限公司 —— 面向先进制造业的视觉智能与大模型应用。" />
 <link rel="icon" href="assets/image/3D.png" />
 <link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/rag.css" />
 </head>
 <body>
 
@@ -20,7 +21,6 @@
   <nav class="site-links" id="site-links">
     <a href="#about">关于</a>
     <a href="#products">产品</a>
-    <a href="#capability">能力</a>
     <a href="#contributors">团队</a>
     <a href="#contact">联系</a>
   </nav>
@@ -52,7 +52,6 @@
   <section class="site-section" id="about">
     <div class="xl-center">
       <span class="xl-head">ABOUT US</span>
-      <span class="xl-sub">我们是谁</span>
     </div>
 
     <div class="xl-term">
@@ -65,136 +64,26 @@
         <div><span class="xl-cmd">➜</span> <span class="xl-key">whoami</span> — 苏州矽励科技有限公司</div>
         <div><span class="xl-cmd">➜</span> <span class="xl-key">focus</span> — <span class="xl-val">视觉智能 + 大模型应用</span></div>
         <div><span class="xl-cmd">➜</span> <span class="xl-key">domain</span> — <span class="xl-val">半导体与电子制造 · 质量工程</span></div>
-        <div><span class="xl-cmd">➜</span> <span class="xl-key">mission</span> — <span class="xl-val">把现场经验变成可复用的资产</span><span class="xl-caret"></span></div>
+        <div><span class="xl-cmd">➜</span> <span class="xl-key">core</span> — LLM · 知识图谱 · 向量检索 · 计算机视觉<span class="xl-caret"></span></div>
       </div>
     </div>
 
     <div class="xl-quote">
-      <b>我们是谁</b>　苏州矽励科技有限公司（Silicon Insight Technology）是一家面向先进制造业的智能软件公司。我们把计算机视觉与大模型两类能力结合起来，帮助制造企业在质量、工艺与研发环节沉淀知识、提升判断效率。我们相信，真正有价值的智能系统，应该像一位熟悉产线的工程师——看得懂图纸与缺陷，记得住历史与教训，也说得清依据与出处。
-    </div>
-
-    <div class="xl-prose">
-      <p><b>我们解决的问题</b>　在半导体与电子制造现场，最有价值的信息往往散落在质量报告、邮件、图纸和工程师个人的经验里。文件越积越多，真正能被复用的却很少；同样的问题反复发生，而上一轮是怎么解决的，已经很难查起。我们做的事情，就是把这些经验整理成可检索、可追溯、可复用的组织资产。</p>
-      <p><b>我们怎么做事</b>　我们不做脱离现场的技术演示。每一个功能都要能在真实的数据和流程里跑起来：先和一线工程师把问题定义清楚，用最小的改动验证价值，再逐步扩展成一套能被长期维护的系统。交付之后，系统要能适应新的产品、新的工艺和新的问题，而不是只在上线那天好看。</p>
+      <b>我们是谁</b>　苏州矽励科技有限公司（Silicon Insight Technology）是一家专注 <b>视觉智能</b> 与 <b>大模型应用</b> 的技术团队。我们把计算机视觉的前沿能力与大语言模型的推理能力相结合，用工程化方法把它们沉淀为可交付、可落地的产品系统。
     </div>
 
     <div class="xl-grid">
       <div class="xl-mini">
         <h3>👁 视觉智能</h3>
-        <p>让机器看懂产品与缺陷：识别外观、尺寸与装配状态，把人工目检的判断标准变成可重复执行的检测能力。</p>
+        <p>图像 / 视频理解、目标检测与分割、OCR、视觉大模型微调与评测，服务真实场景下的感知与标注需求。</p>
       </div>
       <div class="xl-mini">
-        <h3>🧠 知识工程</h3>
-        <p>让经验变成可查可用的知识：把分散的报告与文档整理成结构化的知识，使历史问题与对策随时可被找到。</p>
+        <h3>🧠 大模型应用</h3>
+        <p>以 RAG 为核心的知识库工程、实体与关系抽取、智能体编排、模型微调与推理加速，把模型能力转化为业务生产力。</p>
       </div>
       <div class="xl-mini">
-        <h3>🎯 决策辅助</h3>
-        <p>让判断有据可依：在根因分析、对策选择与报告撰写环节提供建议，并给出可追溯的依据来源。</p>
-      </div>
-    </div>
-  </section>
-
-  <span class="xl-divider site-divider"></span>
-
-  <!-- ================= PRODUCTS ================= -->
-  <section class="site-section" id="products">
-    <div class="xl-center">
-      <span class="xl-head">PRODUCTS</span>
-      <span class="xl-sub">我们在做的东西</span>
-    </div>
-
-    <div class="xl-products">
-
-      <article class="xl-product">
-        <span class="xl-product-tag">质量 · 知识管理</span>
-        <h3>质量知识中枢</h3>
-        <p class="xl-product-lead">把质量报告变成可检索、可追溯的组织知识，并在此基础上提供问答、推理与报告撰写支持。</p>
-        <ul>
-          <li>历史报告统一接入，按问题、产品与对策自动归类</li>
-          <li>一句话提问，直接得到结论与对应的原始依据</li>
-          <li>用文字或图片找同类问题，跨越不同年份与文档</li>
-          <li>按标准结构起草报告初稿，人工只需校核与补充</li>
-        </ul>
-        <a class="xl-product-cta" href="rag.html">进入产品 · 在线体验</a>
-      </article>
-
-      <article class="xl-product is-soon">
-        <span class="xl-product-tag">视觉 · 数据工程</span>
-        <h3>视觉标注工坊</h3>
-        <p class="xl-product-lead">面向视觉数据集的生产与训练工作台，让标注、校核与训练评估在同一个流程里完成。</p>
-        <ul>
-          <li>模型先给出预标注，人工只做确认与修正</li>
-          <li>样本、标签与训练记录统一管理，可回溯到版本</li>
-          <li>训练过程与效果直观可见，减少反复试错</li>
-        </ul>
-        <span class="xl-product-cta is-disabled">即将开放</span>
-      </article>
-
-    </div>
-  </section>
-
-  <span class="xl-divider site-divider"></span>
-
-  <!-- ================= CAPABILITY ================= -->
-  <section class="site-section" id="capability">
-    <div class="xl-center">
-      <span class="xl-head">CAPABILITY</span>
-      <span class="xl-sub">我们的能力边界</span>
-    </div>
-
-    <div class="xl-chip-stage">
-      <div class="xl-cpu-glow"></div>
-      <div class="xl-cpu-tilt">
-        <div class="xl-cpu">
-          <div class="xl-cpu-wave"></div>
-          <div class="xl-cpu-top">
-            <div class="xl-cpu-pins pt"></div>
-            <div class="xl-cpu-pins pb"></div>
-            <div class="xl-cpu-pins pl"></div>
-            <div class="xl-cpu-pins pr"></div>
-            <div class="xl-cpu-die">
-              <img src="assets/image/3D.png" alt="" />
-              <span class="xl-spark" style="--x:10%;--y:20%;--dx:88px;--dy:26px;--i:0"></span>
-              <span class="xl-spark" style="--x:78%;--y:16%;--dx:-94px;--dy:34px;--i:1"></span>
-              <span class="xl-spark" style="--x:14%;--y:74%;--dx:102px;--dy:-30px;--i:2"></span>
-              <span class="xl-spark" style="--x:70%;--y:80%;--dx:-86px;--dy:-38px;--i:3"></span>
-              <span class="xl-spark" style="--x:44%;--y:12%;--dx:26px;--dy:112px;--i:4"></span>
-              <span class="xl-spark" style="--x:28%;--y:52%;--dx:118px;--dy:8px;--i:5"></span>
-              <span class="xl-spark" style="--x:60%;--y:44%;--dx:-116px;--dy:-16px;--i:6"></span>
-              <span class="xl-spark" style="--x:88%;--y:60%;--dx:22px;--dy:74px;--i:7"></span>
-            </div>
-            <img class="xl-cpu-mark" src="assets/image/logo.png" alt="XILI-AI" />
-          </div>
-          <div class="xl-cpu-face xl-cpu-front"></div>
-          <div class="xl-cpu-face xl-cpu-right"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="xl-grid">
-      <div class="xl-mini">
-        <h3>🖼 图像理解</h3>
-        <p>识别缺陷、读取图纸与仪表、理解现场照片，把只能靠人眼判断的内容变成可计算的信号。</p>
-      </div>
-      <div class="xl-mini">
-        <h3>🔎 语义检索</h3>
-        <p>不依赖关键词的字面匹配，而是理解问题本身的意思，把散落在不同文档里的同类问题找齐。</p>
-      </div>
-      <div class="xl-mini">
-        <h3>🕸 关系梳理</h3>
-        <p>把产品、问题、原因与对策之间的关联整理清楚，让一次分析可以顺着线索向下追查。</p>
-      </div>
-      <div class="xl-mini">
-        <h3>💬 问答与推理</h3>
-        <p>在组织自己的资料范围内作答，给出结论的同时标注依据，避免无来源的推测。</p>
-      </div>
-      <div class="xl-mini">
-        <h3>📄 文档产出</h3>
-        <p>按标准结构自动整理已有信息，形成可编辑、可导出的文档初稿，减少重复誊写。</p>
-      </div>
-      <div class="xl-mini">
-        <h3>⚙ 系统交付</h3>
-        <p>从数据接入、权限与审计到长期运维，交付能被持续使用和扩展的完整系统。</p>
+        <h3>⚙ 工程交付</h3>
+        <p>数据治理、标注流水线、服务端架构与可观测性，交付稳定、可维护、可扩展的端到端系统。</p>
       </div>
     </div>
   </section>
@@ -205,9 +94,124 @@
   <section class="site-section" id="contributors">
     <div class="xl-center">
       <span class="xl-head">TEAM</span>
-      <span class="xl-sub">一起把它做出来的人</span>
     </div>
     <div id="contrib-chart"></div>
+  </section>
+
+  <span class="xl-divider site-divider"></span>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section class="site-section" id="products">
+    <div class="xl-center">
+      <span class="xl-head">PRODUCTS</span>
+    </div>
+    <div class="xl-chip-stage">
+          <div class="xl-cpu-glow"></div>
+          <div class="xl-cpu-tilt">
+            <div class="xl-cpu">
+              <div class="xl-cpu-wave"></div>
+              <div class="xl-cpu-top">
+                <div class="xl-cpu-pins pt"></div>
+                <div class="xl-cpu-pins pb"></div>
+                <div class="xl-cpu-pins pl"></div>
+                <div class="xl-cpu-pins pr"></div>
+                <div class="xl-cpu-die">
+                  <img src="assets/image/3D.png" alt="" />
+                  <span class="xl-spark" style="--x:10%;--y:20%;--dx:88px;--dy:26px;--i:0"></span>
+                  <span class="xl-spark" style="--x:78%;--y:16%;--dx:-94px;--dy:34px;--i:1"></span>
+                  <span class="xl-spark" style="--x:14%;--y:74%;--dx:102px;--dy:-30px;--i:2"></span>
+                  <span class="xl-spark" style="--x:70%;--y:80%;--dx:-86px;--dy:-38px;--i:3"></span>
+                  <span class="xl-spark" style="--x:44%;--y:12%;--dx:26px;--dy:112px;--i:4"></span>
+                  <span class="xl-spark" style="--x:28%;--y:52%;--dx:118px;--dy:8px;--i:5"></span>
+                  <span class="xl-spark" style="--x:60%;--y:44%;--dx:-116px;--dy:-16px;--i:6"></span>
+                  <span class="xl-spark" style="--x:88%;--y:60%;--dx:22px;--dy:74px;--i:7"></span>
+                </div>
+                <img class="xl-cpu-mark" src="assets/image/logo.png" alt="XILI-AI" />
+              </div>
+              <div class="xl-cpu-face xl-cpu-front"></div>
+              <div class="xl-cpu-face xl-cpu-right"></div>
+            </div>
+          </div>
+        </div>
+
+
+            <!-- 项目 1：矽励知识库管理系统 -->
+    <div class="xl-project-block" id="project-kb">
+  <details class="xl-acc" open>
+        <summary>
+          <span class="xl-product-tag">矽励系列 · 知识管理</span>
+          <span class="xl-acc-title">矽励知识库管理系统</span>
+          <span class="xl-acc-lead">把质量报告变成可检索、可追溯的组织知识。</span>
+        </summary>
+        <div class="xl-acc-body">
+          <div class="xl-prose">
+            <p>制造业的质量经验，大多沉在报告里。每一份 8D 都记录了一次完整的分析：问题是什么、查到了什么、最后怎么解决。可当报告积累到几百上千份，它们就只剩"存档"这一个用途——写新报告的人仍然从零开始，同类问题仍然要重新查一遍。</p>
+            <p>矽励知识库管理系统把这些报告接进来，整理成能被检索、被追问、被引用的知识。工程师可以直接问"上次这个位置虚焊是怎么解决的"，系统给出结论，并指出这个结论来自哪几份报告、哪几个章节。</p>
+          </div>
+          <!-- ================= WHY ================= -->
+            <section class="site-section">
+              <div class="xl-center">
+                <span class="xl-head">WHY</span>
+              </div>
+              <div class="xl-grid">
+                <div class="xl-mini">
+                  <h3>📚 经验没有沉淀</h3>
+                  <p>报告越写越多，但结论散落在文档里，没有变成可以被再次调用的知识。</p>
+                </div>
+                <div class="xl-mini">
+                  <h3>🔁 同类问题反复发生</h3>
+                  <p>同样的问题换个批次又出现，上一轮怎么定位、怎么处理，很难快速查清。</p>
+                </div>
+                <div class="xl-mini">
+                  <h3>🐣 新人上手慢</h3>
+                  <p>判断标准靠口口相传，新工程师需要很久才能独立处理一份完整的问题分析。</p>
+                </div>
+              </div>
+            </section>
+
+            <span class="xl-divider site-divider"></span>
+
+            <!-- ================= WHAT ================= -->
+            <section class="site-section">
+              <div class="xl-center">
+                <span class="xl-head">WHAT</span>
+              </div>
+              <div class="xl-grid">
+                <div class="xl-mini">
+                  <h3>📥 报告接入与整理</h3>
+                  <p>把历史报告统一接入，自动识别其中的产品、问题、原因与对策，按结构整理成可检索的知识。</p>
+                </div>
+                <div class="xl-mini">
+                  <h3>💬 带出处的问答</h3>
+                  <p>用日常语言提问，直接得到结论，并附上依据的报告编号与章节，不需要自己翻文件。</p>
+                </div>
+                <div class="xl-mini">
+                  <h3>🖼 图文双向检索</h3>
+                  <p>用文字找相关的现场照片，也可以用一张照片去找相似缺陷与对应的分析记录。</p>
+                </div>
+                <div class="xl-mini">
+                  <h3>🧭 根因与对策建议</h3>
+                  <p>结合历史案例给出可能的原因方向与验证方式，把"从哪查起"这一步变得有据可依。</p>
+                </div>
+                <div class="xl-mini">
+                  <h3>📝 报告起草</h3>
+                  <p>按标准结构把已有信息整理成报告初稿，工程师只需校核与补充，不用重复誊写。</p>
+                </div>
+                <div class="xl-mini">
+                  <h3>🔐 可控与可追溯</h3>
+                  <p>资料始终留在企业内部，每一次查询与引用都有记录，可随时回溯到原始文档。</p>
+                </div>
+              </div>
+            </section>
+
+              <div class="demo-embed">
+        <iframe src="demo/XiLiKnowledgeBaseManagementSystem/#/" title="矽励知识库管理系统 在线演示" loading="lazy"></iframe>
+      </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- 项目 2：在这里追加 <div class="xl-project-block">…</div> -->
   </section>
 
   <span class="xl-divider site-divider"></span>
@@ -216,28 +220,10 @@
   <section class="site-section" id="contact">
     <div class="xl-center">
       <span class="xl-head">CONTACT</span>
-      <span class="xl-sub">保持连接</span>
-    </div>
-
-    <div class="xl-grid">
-      <div class="xl-mini">
-        <h3>🏭 制造现场</h3>
-        <p>质量、工艺与检测环节的智能化改造，欢迎带着真实问题来聊。</p>
-      </div>
-      <div class="xl-mini">
-        <h3>🧪 技术合作</h3>
-        <p>视觉与大模型方向的联合验证、课题共建与项目交付。</p>
-      </div>
-      <div class="xl-mini">
-        <h3>🤝 加入我们</h3>
-        <p>视觉算法、大模型应用与全栈工程，长期开放。</p>
-      </div>
     </div>
 
     <p class="xl-center contact-links">
-      <a class="xl-badge xl-badge-link" href="https://github.com/Xili-AI" target="_blank" rel="noopener">GitHub</a>
-      <a class="xl-badge xl-badge-link" href="https://github.com/Xili-AI/.github" target="_blank" rel="noopener">组织主页</a>
-      <a class="xl-badge xl-badge-link" href="mailto:contact@xili-ai.com">Email</a>
+      <a class="xl-badge xl-badge-link" href="https://github.com/Xili-AI" target="_blank" rel="noopener">github.com/Xili-AI</a>
     </p>
   </section>
 
@@ -249,5 +235,16 @@
 </footer>
 
 <script src="assets/js/site.js"></script>
+<script>
+(function () {
+  if (location.protocol !== 'file:') return;
+  var frame = document.querySelector('.demo-embed iframe');
+  if (!frame) return;
+  var tip = document.createElement('div');
+  tip.className = 'demo-file-tip';
+  tip.textContent = '请通过本地服务器打开：npm run serve → http://127.0.0.1:8899/';
+  frame.replaceWith(tip);
+})();
+</script>
 </body>
 </html>
