@@ -1,6 +1,6 @@
 /* 移动端重构层
- *  - 页面根容器给确定高度（修复 h-full 在窄屏塌陷）
- *  - 文档表格 -> 卡片行（NN/g：小屏不要横向硬滚，按条目卡片化）
+ *  - 页面根容器确定高度（修复 h-full 在窄屏塌陷）
+ *  - 文档表格 -> 卡片行：固定标签列 + 左对齐值列
  *  - 系统管理：左侧树 -> 右下角浮动按钮 + 底部二级菜单
  */
 (function () {
@@ -14,23 +14,33 @@
     if (document.getElementById('demo-mobile-css')) return;
     var s = document.createElement('style');
     s.id = 'demo-mobile-css';
-    s.textContent =
-      '@media (max-width:900px){' +
-      /* 表格卡片化 */
-      '.doc-table-pane thead{display:none!important;}' +
-      '.doc-table-pane tbody tr{display:block!important;border:1px solid #e2e8f0;border-radius:12px;' +
-      'padding:10px 12px!important;margin-bottom:10px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);}' +
-      '.doc-table-pane tbody tr:hover{background:#fff!important;}' +
-      '.doc-table-pane tbody td{display:flex!important;justify-content:space-between;align-items:center;gap:10px;' +
-      'border:0!important;padding:3px 0!important;min-height:0!important;}' +
-      '.doc-table-pane tbody td::before{content:attr(data-lbl);flex:0 0 auto;color:#94a3b8;font-size:11.5px;}' +
-      '.doc-table-pane tbody td:first-child{justify-content:flex-start;padding-top:0!important;}' +
-      '.doc-table-pane tbody td:first-child::before{content:"";display:none;}' +
-      '.doc-table-pane tbody td:nth-child(2){font-weight:600;color:#0f172a;padding-bottom:6px!important;}' +
-      '.doc-table-pane tbody td:nth-child(2)::before{content:"";display:none;}' +
-      '.doc-table-pane tbody td:nth-child(2)>*{font-size:14.5px!important;font-weight:600!important;}' +
-      '.doc-table-pane .n-data-table-td{white-space:normal!important;}' +
-      '}';
+    s.textContent = [
+      '@media (max-width:900px){',
+      /* 一行一条卡片 */
+      '.doc-table-pane thead{display:none!important;}',
+      '.doc-table-pane tbody tr{display:block!important;border:1px solid #e2e8f0;border-radius:12px;',
+      'padding:10px 12px!important;margin-bottom:10px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);}',
+      /* 每个单元格：标签列 70px + 值列，左对齐 */
+      '.doc-table-pane tbody td{display:grid!important;grid-template-columns:70px minmax(0,1fr)!important;',
+      'align-items:start!important;column-gap:10px!important;row-gap:0!important;',
+      'border:0!important;padding:3px 0!important;min-height:0!important;white-space:normal!important;',
+      'background:transparent!important;}',
+      '.doc-table-pane tbody td::before{content:attr(data-lbl);color:#94a3b8;font-size:11.5px;line-height:1.7;text-align:left;}',
+      /* 勾选列与标题列：独占整行，不显示标签 */
+      '.doc-table-pane tbody td:first-child,.doc-table-pane tbody td:nth-child(2){grid-template-columns:minmax(0,1fr)!important;}',
+      '.doc-table-pane tbody td:first-child::before,.doc-table-pane tbody td:nth-child(2)::before{display:none!important;}',
+      '.doc-table-pane tbody td:first-child{padding-bottom:2px!important;}',
+      '.doc-table-pane tbody td:nth-child(2){padding-bottom:6px!important;}',
+      '.doc-table-pane tbody td:nth-child(2)>*{font-size:15px!important;font-weight:600!important;color:#0f172a!important;line-height:1.45!important;}',
+      '.doc-table-pane table,.doc-table-pane tbody{display:block!important;width:100%!important;table-layout:auto!important;}',
+      '.doc-table-pane colgroup{display:none!important;}',
+      '.doc-table-pane tbody{box-sizing:border-box!important;}',
+      '.doc-table-pane tbody tr{width:100%!important;box-sizing:border-box;}',
+      '.doc-table-pane tbody td>*{min-width:0!important;max-width:100%!important;}',
+      '.doc-table-pane tbody td:nth-child(2)>*{display:block!important;width:100%!important;',
+      'white-space:normal!important;overflow:visible!important;text-overflow:clip!important;}',
+      '}',
+    ].join('');
     document.head.appendChild(s);
   }
 
@@ -45,7 +55,6 @@
     });
   }
 
-  /* 给每个 td 打上表头文字，卡片化时作为左侧标签 */
   function labelCells() {
     if (!MOBILE()) return;
     document.querySelectorAll('.doc-table-pane').forEach(function (pane) {
@@ -60,7 +69,6 @@
     });
   }
 
-  /* -------- 系统管理浮动菜单 -------- */
   function isSystem() { return (location.hash || '').indexOf('/system') !== -1; }
 
   function findSidebar() {
