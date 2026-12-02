@@ -58,6 +58,28 @@
       '.doc-table-pane tbody td:nth-child(n+3)>*{min-width:0!important;max-width:100%!important;',
       'font-size:clamp(11.5px,1.75cqw,13px)!important;line-height:1.4!important;',
       'word-break:break-word!important;white-space:normal!important;}',
+      /* ===== 文档审核：原文档在上、解析结果在下，整页纵向滚动 ===== */
+      '.rv-main{display:flex!important;flex-direction:column!important;gap:10px!important;',
+      'overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;-webkit-overflow-scrolling:touch;}',
+      '.rv-pdf{flex:0 0 auto!important;width:100%!important;height:auto!important;overflow:visible!important;}',
+      '.rv-pdf>.flex-1{height:38vh!important;min-height:220px!important;flex:0 0 auto!important;}',
+      '.rv-chunks{width:100%!important;flex:0 0 auto!important;height:auto!important;overflow:visible!important;}',
+      '.rv-chunks>.flex-1{overflow:visible!important;height:auto!important;max-height:none!important;}',
+      '.rv-root>div:first-child{flex-wrap:wrap!important;gap:6px!important;align-items:flex-start!important;}',
+      '.rv-root>div:first-child h1{font-size:15px!important;line-height:1.35!important;white-space:normal!important;word-break:break-word!important;}',
+      '.rv-chunks .level1-select{width:122px!important;}',
+      '.rv-chunks .level2-select{min-width:0!important;}',,
+      '/* 审核页工具栏：窄屏允许换行，操作按钮靠右 */',
+      '.rv-chunks>div:first-child{flex-wrap:wrap!important;row-gap:4px!important;}',
+      '.rv-chunks>div:first-child>div{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:4px!important;}',
+      '.rv-root>div:first-child>div:last-child{margin-left:auto!important;}',
+      '.rv-root>div:first-child h1{font-size:13.5px!important;word-break:normal!important;overflow-wrap:anywhere!important;}',
+      '/* 底部导航：图标在上、文字在下，6 项等分不溢出 */',
+      '.demo-nav{justify-content:space-between!important;gap:0!important;padding:0 2px!important;overflow:visible!important;}',
+      '.demo-nav-item{flex:1 1 0!important;min-width:0!important;flex-direction:column!important;gap:1px!important;padding:2px 0!important;border-radius:10px!important;}',
+      '.demo-nav-item>div{width:20px!important;height:20px!important;}',
+      '.demo-nav-item svg{width:15px!important;height:15px!important;}',
+      '.demo-nav-item>span{font-size:10px!important;line-height:1.15!important;white-space:nowrap!important;letter-spacing:-0.02em;}',,
       '}',
     ].join('');
     document.head.appendChild(s);
@@ -157,7 +179,32 @@
     document.body.appendChild(f);
   }
 
-  function tick() { injectCSS(); fixHeights(); labelCells(); setupSystem(); }
+  /* 审核页标记：识别右栏（w-[420px]）并给上下两块打上响应式类 */
+  function tagReview() {
+    if (!MOBILE()) return;
+    var chunks = null;
+    document.querySelectorAll('div').forEach(function (d) {
+      if (!chunks && d.classList && d.classList.contains('w-[420px]')) chunks = d;
+    });
+    if (!chunks) return;
+    var main = chunks.parentElement;
+    if (!main) return;
+    main.classList.add('rv-main');
+    chunks.classList.add('rv-chunks');
+    if (chunks.previousElementSibling) chunks.previousElementSibling.classList.add('rv-pdf');
+    if (main.parentElement) main.parentElement.classList.add('rv-root');
+  }
+  /* 底部导航标记：图标列 + 文字标签等分 */
+  function tagNav() {
+    if (!MOBILE()) return;
+    var bar = document.querySelector('aside.fixed');
+    if (!bar) return;
+    bar.classList.add('demo-nav-bar');
+    var nav = bar.querySelector('nav');
+    if (nav) nav.classList.add('demo-nav');
+    bar.querySelectorAll('nav > a').forEach(function (a) { a.classList.add('demo-nav-item'); });
+  }
+  function tick() { injectCSS(); fixHeights(); labelCells(); setupSystem(); tagReview(); tagNav(); }
   tick();
   setInterval(tick, 700);
   window.addEventListener('resize', tick);

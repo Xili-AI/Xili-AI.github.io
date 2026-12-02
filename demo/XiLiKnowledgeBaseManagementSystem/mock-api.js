@@ -547,7 +547,25 @@
     if (docMatch) {
       var doc = DOCS.filter(function (d) { return d.doc_id === docMatch[1]; })[0] || DOCS[0];
       var sub = docMatch[2] || '';
-      if (sub === '/chunks') return page(SEARCH_POOL.filter(function (c) { return c.doc_id === doc.doc_id; }));
+      if (sub === '/chunks') {
+        // 审核页使用 chunk_content / doc_page / 一二级章节 / caption 字段
+        var reviewItems = SEARCH_POOL.filter(function (c) { return c.doc_id === doc.doc_id; }).map(function (c, idx) {
+          return {
+            chunk_id: c.chunk_id,
+            doc_id: c.doc_id,
+            chunk_type: c.chunk_type,
+            chunk_content: c.content,
+            doc_page: idx,
+            first_section: c.doc_type === '8D报告' ? 'D2-problem-description' : '',
+            second_section: c.chunk_type === 'IMAGE' ? '图示' : '问题描述',
+            caption: c.chunk_type === 'IMAGE' ? '连接器焊点虚焊特写' : '',
+            image_path: c.chunk_type === 'IMAGE' ? c.content : '',
+            tags: c.tags,
+            is_hidden: false,
+          };
+        });
+        return page(reviewItems);
+      }
       if (sub === '/knowledge-graph') {
         var did = doc.doc_id;
         var nodes = [
