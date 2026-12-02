@@ -34,12 +34,10 @@
     if (!box) return;
     var org = data.org || {};
     var members = (data.contributors || []).length;
-    var since = org.createdAt ? new Date(org.createdAt).getFullYear() : '';
 
     var frag = document.createDocumentFragment();
-    if (org.followers) frag.appendChild(el('span', 'xl-badge', '👥 ' + org.followers + ' 关注'));
-    if (members) frag.appendChild(el('span', 'xl-badge', '⚡ ' + members + ' 名成员'));
-    if (since) frag.appendChild(el('span', 'xl-badge', '📅 始于 ' + since));
+    if (org.followers) frag.appendChild(el('span', 'xl-badge', '👥 ' + org.followers + ' Followers'));
+    if (members) frag.appendChild(el('span', 'xl-badge', '⚡ ' + members + ' Members'));
     box.insertBefore(frag, box.firstChild);
   }
 
