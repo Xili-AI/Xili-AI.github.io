@@ -102,14 +102,17 @@
   ];
 
   var SECTIONS = [
-    { id: 's1', title: 'D1 团队', level: 1 },
-    { id: 's2', title: 'D2 问题描述', level: 1 },
-    { id: 's3', title: 'D3 临时对策', level: 1 },
-    { id: 's4', title: 'D4 根本原因', level: 1 },
-    { id: 's5', title: 'D5 永久对策', level: 1 },
-    { id: 's6', title: 'D6 实施验证', level: 1 },
-    { id: 's7', title: 'D7 预防再发', level: 1 },
-    { id: 's8', title: 'D8 总结', level: 1 },
+    { id: 's1', report_class_id: 'c1', parent_id: null, sort_order: 1, level: 1, title: 'D1 团队', keywords: ['团队', '成员'] },
+    { id: 's2', report_class_id: 'c1', parent_id: null, sort_order: 2, level: 1, title: 'D2 问题描述', keywords: ['问题', '不良现象'] },
+    { id: 's2a', report_class_id: 'c1', parent_id: 's2', sort_order: 1, level: 2, title: '不良现象', keywords: ['现象', '不良率'], entity_classes: ['焊接缺陷'] },
+    { id: 's2b', report_class_id: 'c1', parent_id: 's2', sort_order: 2, level: 2, title: '影响范围', keywords: ['批次', '数量'], entity_classes: ['来料问题'] },
+    { id: 's3', report_class_id: 'c1', parent_id: null, sort_order: 3, level: 1, title: 'D3 临时对策', keywords: ['临时', '围堵'] },
+    { id: 's4', report_class_id: 'c1', parent_id: null, sort_order: 4, level: 1, title: 'D4 根本原因', keywords: ['原因', '分析'] },
+    { id: 's4a', report_class_id: 'c1', parent_id: 's4', sort_order: 1, level: 2, title: '失效分析', keywords: ['失效', '断口'], entity_classes: ['焊接缺陷'] },
+    { id: 's5', report_class_id: 'c1', parent_id: null, sort_order: 5, level: 1, title: 'D5 永久对策', keywords: ['对策', '改善'] },
+    { id: 's6', report_class_id: 'c1', parent_id: null, sort_order: 6, level: 1, title: 'D6 实施验证', keywords: ['验证', '效果'] },
+    { id: 's7', report_class_id: 'c1', parent_id: null, sort_order: 7, level: 1, title: 'D7 预防再发', keywords: ['预防', '标准化'] },
+    { id: 's8', report_class_id: 'c1', parent_id: null, sort_order: 8, level: 1, title: 'D8 总结', keywords: ['总结', '结案'] },
   ];
 
   var DRAFT_SUMMARY = [

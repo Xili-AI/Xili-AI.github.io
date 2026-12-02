@@ -170,7 +170,15 @@
       '.sys-cards tbody td>*{min-width:0!important;max-width:100%!important;}',
       '.sys-cards tbody td .n-button{margin:1px 4px 1px 0;}',
       '.sys-cards tbody td .n-tag{margin:1px 4px 1px 0;}',
-      '}',
+      '.sys-rowhead{flex-wrap:wrap!important;gap:8px!important;align-items:flex-start!important;}',
+      '.sys-rowhead>div:first-child{flex:1 1 100%!important;min-width:0!important;flex-wrap:wrap!important;}',
+      '.sys-rowhead>div:first-child>span:last-child{white-space:normal!important;word-break:break-word!important;line-height:1.35;}',
+      '.sys-rowhead>div:last-child{flex:1 1 100%!important;flex-wrap:wrap!important;gap:6px!important;justify-content:flex-end!important;}',      '.sys-rowhead .n-upload{display:inline-flex!important;width:auto!important;}',
+      '.sys-cards .n-tree-node-content{flex-wrap:wrap!important;row-gap:4px!important;}',
+      '.sys-cards .n-tree-node-content__text{flex:1 1 100%!important;min-width:0!important;white-space:normal!important;}',
+      '.sys-cards .n-tree-node-content__text .text-sm{white-space:normal!important;word-break:break-word!important;}',
+      '.sys-cards .n-tree-node-content__suffix{flex:1 1 100%!important;justify-content:flex-end!important;margin-left:0!important;}',
+      '.sys-cards .n-tree-node-content__suffix>div{flex-wrap:wrap!important;justify-content:flex-end!important;}',      '}',
     ].join('');
     document.head.appendChild(s);
   }
@@ -292,7 +300,11 @@
       if (!overview && (b.textContent || '').trim() === '概览') overview = b;
     });
     var onHome = !!(overview && overview.className.indexOf('bg-blue-50') >= 0);
-    if (body) body.classList.toggle('sys-cards', !onHome);
+    if (body) {
+      body.classList.toggle('sys-cards', !onHome);
+      var wrapBox = body.querySelector('div.space-y-4');
+      if (wrapBox && wrapBox.firstElementChild) wrapBox.firstElementChild.classList.add('sys-rowhead');
+    }
 
     if (onHome) {
       if (back) back.remove();
