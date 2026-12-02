@@ -49,6 +49,7 @@ jobs:
         run: |
           node tools/gen-visuals.js
           node tools/gen-sections.js
+          node tools/stamp-visuals.js
 
       - name: Push the org profile README
         working-directory: ${{ runner.temp }}/.github
