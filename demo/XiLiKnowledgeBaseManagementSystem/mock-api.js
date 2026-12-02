@@ -42,10 +42,10 @@
   /* ------------------------------------------------ 固定数据 ------------------------------------------------ */
 
   var DOCS = [
-    { doc_id: 'd1', doc_name: '示例机型 焊点虚焊 8D报告', doc_type: '8D报告', file_name: 'sample_8d.pdf', status: 'stored', created_at: '2026-08-14 10:22', chunk_count: 42, entities_extracted: true },
-    { doc_id: 'd2', doc_name: '示例机型 连接器来料共面度分析', doc_type: '8D报告', file_name: 'incoming_check.pdf', status: 'stored', created_at: '2026-08-02 09:10', chunk_count: 26, entities_extracted: true },
-    { doc_id: 'd3', doc_name: '回流焊温区偏移导致虚焊 客诉分析', doc_type: '客诉分析报告', file_name: 'reflow_analysis.pdf', status: 'stored', created_at: '2026-07-19 16:40', chunk_count: 31, entities_extracted: true },
-    { doc_id: 'd4', doc_name: '产线 A 炉温曲线月度点检记录', doc_type: '点检记录', file_name: 'oven_check.pdf', status: 'stored', created_at: '2026-07-31 18:05', chunk_count: 12, entities_extracted: false },
+    { doc_id: 'd1', doc_name: '示例机型 焊点虚焊 8D报告', doc_type: '8D报告', file_name: 'sample_8d.pdf', status: 'chunked', created_at: '2026-08-14 10:22', chunk_count: 42, entities_extracted: true },
+    { doc_id: 'd2', doc_name: '示例机型 连接器来料共面度分析', doc_type: '8D报告', file_name: 'incoming_check.pdf', status: 'chunked', created_at: '2026-08-02 09:10', chunk_count: 26, entities_extracted: true },
+    { doc_id: 'd3', doc_name: '回流焊温区偏移导致虚焊 客诉分析', doc_type: '客诉分析报告', file_name: 'reflow_analysis.pdf', status: 'chunked', created_at: '2026-07-19 16:40', chunk_count: 31, entities_extracted: true },
+    { doc_id: 'd4', doc_name: '产线 A 炉温曲线月度点检记录', doc_type: '点检记录', file_name: 'oven_check.pdf', status: 'chunked', created_at: '2026-07-31 18:05', chunk_count: 12, entities_extracted: false },
   ];
 
   function chunkOf(doc, i, type, text) {
@@ -504,7 +504,7 @@
         env: 'demo',
         started_at: '2026-08-14 08:00',
         total_documents: DOCS.length,
-        archived_documents: DOCS.filter(function (d) { return d.status === 'stored'; }).length,
+        archived_documents: DOCS.filter(function (d) { return d.status === 'chunked'; }).length,
         chunked_documents: 1,
         parsed_documents: 4,
         total_chunks: 111,

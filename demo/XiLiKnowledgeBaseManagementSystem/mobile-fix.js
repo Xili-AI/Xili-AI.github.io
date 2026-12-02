@@ -16,39 +16,47 @@
     s.id = 'demo-mobile-css';
     s.textContent = [
       '@media (max-width:900px){',
-      /* ---- 表格容器：普通块流 + 满宽 ---- */
-      '.doc-table-pane table,.doc-table-pane tbody{display:block!important;width:100%!important;min-width:0!important;}',
-      '.doc-table-pane colgroup{display:none!important;}',
-      '.doc-table-pane thead{display:none!important;}',
+      /* 卡片容器：以列表自身宽度为基准（container query 单位） */
+      '.doc-table-pane tbody{display:block!important;width:100%!important;min-width:0!important;',
+      'container-type:inline-size;}',
+      '.doc-table-pane table{display:block!important;width:100%!important;min-width:0!important;}',
+      '.doc-table-pane colgroup,.doc-table-pane thead{display:none!important;}',
       '.doc-table-pane .n-data-table,.doc-table-pane .n-data-table-base,',
       '.doc-table-pane .n-data-table-base-table,.doc-table-pane .n-data-table-base-table-body,',
       '.doc-table-pane .n-scrollbar,.doc-table-pane .n-scrollbar-container,',
       '.doc-table-pane .n-scrollbar-content{width:100%!important;min-width:0!important;max-width:100%!important;}',
-      /* ---- 卡片 ---- */
+      /* 卡片：内边距 = 自身宽度的 2.4%，卡片间距 = 2.1%，全部按容器宽等比 */
       '.doc-table-pane tbody tr{display:block!important;width:100%!important;box-sizing:border-box;',
-      'padding:clamp(9px,2.2vw,13px)!important;margin-bottom:10px;',
+      'padding:3.2vw!important;padding:2.4cqw!important;',
+      'margin:0 0 3vw 0!important;margin:0 0 2.1cqw 0!important;',
       'border:1px solid #e2e8f0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);}',
       '.doc-table-pane tbody tr::after{content:"";display:block;clear:both;}',
-      /* ---- 复选框：左上角浮动，不居中 ---- */
+      '.doc-table-pane tbody tr:last-child{margin-bottom:0!important;}',
+      /* 复选框：宽度 = 3% 容器宽（下限 20px），右侧间距 1.6%，顶部 0.5% */
       '.doc-table-pane tbody td:first-child{float:left!important;display:flex!important;align-items:flex-start!important;',
-      'justify-content:flex-start!important;width:clamp(22px,5vw,26px)!important;margin:1px 8px 0 0!important;',
-      'padding:0!important;border:0!important;background:transparent!important;min-height:0!important;}',
+      'justify-content:flex-start!important;width:max(20px,3vw)!important;width:max(20px,3cqw)!important;',
+      'margin:0.6vw 2vw 0 0!important;margin:0.6cqw 1.6cqw 0 0!important;padding:0!important;',
+      'border:0!important;background:transparent!important;min-height:0!important;}',
       '.doc-table-pane tbody td:first-child::before{display:none!important;}',
-      /* ---- 标题：环绕浮动的复选框，占满剩余宽度 ---- */
+      /* 标题：字号 = 2.1% 容器宽（14~16.5px），下方间距 1.6% */
       '.doc-table-pane tbody td:nth-child(2){display:block!important;width:auto!important;',
-      'padding:0 0 6px 0!important;margin:0!important;border:0!important;background:transparent!important;}',
+      'padding:0 0 1.8vw 0!important;padding:0 0 1.6cqw 0!important;',
+      'margin:0!important;border:0!important;background:transparent!important;}',
       '.doc-table-pane tbody td:nth-child(2)::before{display:none!important;}',
       '.doc-table-pane tbody td:nth-child(2)>*{display:block!important;white-space:normal!important;',
       'overflow:visible!important;text-overflow:clip!important;word-break:break-word!important;',
-      'font-size:clamp(14px,3.4vw,16.5px)!important;font-weight:600!important;color:#0f172a!important;line-height:1.45!important;}',
-      /* ---- 元信息：内联自动换行 ---- */
-      '.doc-table-pane tbody td:nth-child(n+3){display:inline-flex!important;align-items:center;gap:6px!important;',
-      'width:auto!important;max-width:100%!important;margin:6px 12px 0 0!important;padding:0!important;',
+      'font-size:clamp(14px,2.1cqw,16.5px)!important;font-weight:600!important;',
+      'color:#0f172a!important;line-height:1.45!important;}',
+      /* 元信息：块间距 1.5%，横向间隔 2.4%，间距与卡片同基准 */
+      '.doc-table-pane tbody td:nth-child(n+3){display:inline-flex!important;align-items:center;',
+      'gap:1.4vw!important;gap:1.4cqw!important;width:auto!important;max-width:100%!important;',
+      'margin:1.5vw 2.4vw 0 0!important;margin:1.5cqw 2.4cqw 0 0!important;padding:0!important;',
       'border:0!important;background:transparent!important;white-space:normal!important;vertical-align:middle;}',
       '.doc-table-pane tbody td:nth-child(n+3)::before{content:attr(data-lbl);flex:0 0 auto;color:#94a3b8;',
-      'font-size:clamp(10.5px,2.4vw,12px);line-height:1.4;}',
+      'font-size:clamp(10.5px,1.6cqw,12px);line-height:1.4;}',
       '.doc-table-pane tbody td:nth-child(n+3)>*{min-width:0!important;max-width:100%!important;',
-      'font-size:clamp(11.5px,2.7vw,13px)!important;line-height:1.4!important;word-break:break-word!important;white-space:normal!important;}',
+      'font-size:clamp(11.5px,1.75cqw,13px)!important;line-height:1.4!important;',
+      'word-break:break-word!important;white-space:normal!important;}',
       '}',
     ].join('');
     document.head.appendChild(s);
