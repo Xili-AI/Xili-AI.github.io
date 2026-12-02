@@ -1,0 +1,11 @@
+import{f as a,d as r,c as i,g as e,b as o,u as n,e as d}from"./index-B7vctHU6.js";/**
+ * @license lucide-vue-next v0.356.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const m=a("CompassIcon",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["polygon",{points:"16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76",key:"m9r19z"}]]);/**
+ * @license lucide-vue-next v0.356.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const c=a("MapPinOffIcon",[["path",{d:"M5.43 5.43A8.06 8.06 0 0 0 4 10c0 6 8 12 8 12a29.94 29.94 0 0 0 5-5",key:"12a8pk"}],["path",{d:"M19.18 13.52A8.66 8.66 0 0 0 20 10a8 8 0 0 0-8-8 7.88 7.88 0 0 0-3.52.82",key:"1r9f6y"}],["path",{d:"M9.13 9.13A2.78 2.78 0 0 0 9 10a3 3 0 0 0 3 3 2.78 2.78 0 0 0 .87-.13",key:"erynq7"}],["path",{d:"M14.9 9.25a3 3 0 0 0-2.15-2.16",key:"1hwwmx"}],["line",{x1:"2",x2:"22",y1:"2",y2:"22",key:"a6p6uj"}]]),p={class:"min-h-[70vh] flex flex-col items-center justify-center text-center px-6"},x={class:"relative mb-6"},u={class:"w-28 h-28 rounded-3xl bg-gradient-to-br from-sky-50 to-indigo-100 flex items-center justify-center shadow-lg shadow-indigo-500/10"},f={class:"absolute -bottom-2 -right-2 w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center"},g={class:"mt-8 flex gap-3"},b=r({__name:"NotFound",setup(y){return(s,t)=>(d(),i("div",p,[e("div",x,[e("div",u,[o(n(m),{class:"w-14 h-14 text-indigo-500"})]),e("div",f,[o(n(c),{class:"w-4 h-4 text-slate-400"})])]),t[2]||(t[2]=e("h1",{class:"text-6xl font-bold text-slate-800 tracking-tight"},"404",-1)),t[3]||(t[3]=e("p",{class:"mt-3 text-lg font-medium text-slate-700"},"页面不存在",-1)),t[4]||(t[4]=e("p",{class:"mt-1.5 text-sm text-slate-400 max-w-sm"}," 你访问的页面不存在或已被移动，请检查地址是否正确。 ",-1)),e("div",g,[e("button",{onClick:t[0]||(t[0]=l=>s.$router.push("/")),class:"px-5 py-2.5 bg-slate-900 text-white rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors"}," 返回首页 "),e("button",{onClick:t[1]||(t[1]=l=>s.$router.back()),class:"px-5 py-2.5 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"}," 返回上一页 ")])]))}});export{b as default};
