@@ -676,6 +676,39 @@ main{max-width:var(--shell);margin:0 auto;padding:0 24px 40px;}
   .demo-embed{width:calc(100vw - 20px);margin:16px 0 0;padding:5px;border-radius:14px;}
   .demo-embed iframe{height:1000px;border-radius:10px;}
 }
+/* ============ 演示区：窄屏提示横屏 ============ */
+.demo-rotate{display:none;}
+@media (max-width:900px){
+  .demo-embed{position:relative;}
+  .demo-rotate{
+    position:absolute;inset:6px;z-index:5;
+    display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+    background:rgba(6,11,24,.95);border-radius:12px;text-align:center;padding:24px;
+    color:#cfe8ff;font-family:var(--xl-body);
+  }
+  .demo-rotate.is-on{display:flex;}
+  .demo-rotate .ph{
+    width:62px;height:108px;border:3px solid var(--xl-cyan);border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    animation:demo-ph-rot 2.4s ease-in-out infinite;
+    box-shadow:0 0 22px rgba(95,211,243,.45);
+  }
+  .demo-rotate .ph::after{content:'';width:24px;height:2px;background:var(--xl-cyan);border-radius:2px;}
+  @keyframes demo-ph-rot{0%,18%{transform:rotate(0)}58%,100%{transform:rotate(90deg)}}
+  .demo-rotate b{font-size:16px;color:#fff;}
+  .demo-rotate small{font-size:12.5px;color:#8fb3e8;line-height:1.6;}
+  .demo-rotate button{
+    margin-top:4px;padding:7px 16px;border-radius:8px;cursor:pointer;
+    border:1px solid rgba(95,211,243,.5);background:rgba(95,211,243,.12);
+    color:var(--xl-cyan);font:inherit;font-size:13px;
+  }
+  .demo-rotate button:hover{background:rgba(95,211,243,.22);}
+}
+/* 手机横屏：演示占满整屏 */
+@media (max-width:900px) and (orientation:landscape){
+  .demo-embed{width:100vw;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;}
+  .demo-embed iframe{height:100vh;border-radius:0;}
+}
 /* ============ 响应式 ============ */
 @media (max-width:900px){
   /* 导航收进抽屉 */
