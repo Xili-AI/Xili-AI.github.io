@@ -77,6 +77,7 @@
       '.rv-root>div:first-child h1{font-size:13.5px!important;word-break:normal!important;overflow-wrap:anywhere!important;}',
       '/* 底部导航：图标在上、文字在下，6 项等分不溢出 */',
       '.demo-nav{justify-content:space-between!important;gap:0!important;padding:0 2px!important;overflow:visible!important;}',
+      '.demo-nav-item,.demo-nav-item>div{transition:none!important;}',
       '.demo-nav-item{flex:1 1 0!important;min-width:0!important;flex-direction:column!important;gap:1px!important;padding:2px 0!important;border-radius:10px!important;}',
       '.demo-nav-item>div{width:20px!important;height:20px!important;}',
       '.demo-nav-item svg{width:15px!important;height:15px!important;}',
@@ -156,13 +157,19 @@
   }
 
   function fixHeights() {
-    if (!MOBILE()) return;
+    var mob = MOBILE();
     document.querySelectorAll('main > div.h-full').forEach(function (el) {
-      el.style.setProperty('height', 'calc(100dvh - 118px)', 'important');
-      el.style.setProperty('min-height', '420px', 'important');
+      if (mob) {
+        el.style.setProperty('height', 'calc(100dvh - 118px)', 'important');
+        el.style.setProperty('min-height', '420px', 'important');
+      } else {
+        el.style.removeProperty('height');
+        el.style.removeProperty('min-height');
+      }
     });
     document.querySelectorAll('.n-data-table,.n-data-table-wrapper,.n-data-table-base,.n-data-table-base-table,.n-data-table-base-table-body').forEach(function (el) {
-      el.style.setProperty('max-height', 'none', 'important');
+      if (mob) el.style.setProperty('max-height', 'none', 'important');
+      else el.style.removeProperty('max-height');
     });
   }
 
@@ -234,11 +241,21 @@
     document.body.appendChild(dialog);
   }
 
+  var sysSidebar = null;
+
   function setupSystem() {
     var fab = document.getElementById('demo-system-fab');
-    if (!MOBILE() || !isSystem()) { if (fab) fab.remove(); return; }
+    if (!MOBILE() || !isSystem()) {
+      if (sysSidebar) {
+        try { sysSidebar.style.removeProperty('display'); } catch (e) { /* ignore */ }
+        sysSidebar = null;
+      }
+      if (fab) fab.remove();
+      return;
+    }
     var sb = findSidebar();
     if (!sb) return;
+    sysSidebar = sb;
     sb.style.setProperty('display', 'none', 'important');
     var items = clickableIn(sb);
     if (!items.length || fab) return;
@@ -509,5 +526,20 @@
   tick();
   setInterval(tick, 700);
   window.addEventListener('resize', tick);
-  window.addEventListener('hashchange', function () { closeDialog(); setTimeout(tick, 300); });
+  window.addEventListener('popstate', function () { closeDialog(); tick(); });
+  window.addEventListener('hashchange', function () { closeDialog(); tick(); requestAnimationFrame(tick); });
+
+  /* 页面切换/数据渲染后立刻应用移动端标记，避免先闪一下桌面布局 */
+  var pendingTick = false;
+  function scheduleTick() {
+    if (pendingTick) return;
+    pendingTick = true;
+    setTimeout(function () { pendingTick = false; tick(); }, 40);
+  }
+  try {
+    new MutationObserver(scheduleTick).observe(document.getElementById('app') || document.body, {
+      childList: true,
+      subtree: true
+    });
+  } catch (e) { /* ignore */ }
 })();
