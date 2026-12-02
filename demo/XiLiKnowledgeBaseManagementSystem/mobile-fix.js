@@ -124,7 +124,11 @@
       '.ppt-head>div:first-child{width:100%!important;min-width:0!important;}',
       '.ppt-head>div:first-child>div{min-width:0!important;}',
       '.ppt-head>div:last-child{width:100%!important;flex-wrap:wrap!important;gap:6px!important;}',
-      '.ppt-body{overflow:auto!important;-webkit-overflow-scrolling:touch;}',,
+      '.ppt-body{overflow:auto!important;-webkit-overflow-scrolling:touch;}',
+      '/* 预设问题：单行横向滚动，避免占满聊天区 */',
+      '#demo-presets{flex-wrap:nowrap!important;overflow-x:auto!important;padding:0 10px 6px!important;gap:6px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;}',
+      '#demo-presets::-webkit-scrollbar{display:none;}',
+      '#demo-presets button{flex:0 0 auto!important;white-space:nowrap!important;font-size:11.5px!important;padding:5px 10px!important;}',
       '}',
     ].join('');
     document.head.appendChild(s);
