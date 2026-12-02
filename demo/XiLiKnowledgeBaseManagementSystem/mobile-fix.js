@@ -54,6 +54,7 @@
       'border:0!important;background:transparent!important;white-space:normal!important;vertical-align:middle;}',
       '.doc-table-pane tbody td:nth-child(n+3)::before{content:attr(data-lbl);flex:0 0 auto;color:#94a3b8;',
       'font-size:clamp(10.5px,1.6cqw,12px);line-height:1.4;}',
+      '.doc-table-pane tbody td:nth-child(n+3):last-child{float:right!important;margin-right:0!important;}',
       '.doc-table-pane tbody td:nth-child(n+3)>*{min-width:0!important;max-width:100%!important;',
       'font-size:clamp(11.5px,1.75cqw,13px)!important;line-height:1.4!important;',
       'word-break:break-word!important;white-space:normal!important;}',
