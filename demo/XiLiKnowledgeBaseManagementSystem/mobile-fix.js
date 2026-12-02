@@ -30,7 +30,8 @@
       /* 勾选列：左上角 */
       '.doc-table-pane tbody td:first-child{display:block!important;margin:0 0 2px 0!important;}',
       '.doc-table-pane tbody td:first-child::before{display:none!important;}',
-      /* 整条表格容器链撑满可用宽度 */
+      /* 关键：tbody 必须是普通块流，否则 tr 会被表格算法收缩到内容宽度 */
+      '.doc-table-pane table,.doc-table-pane tbody,.doc-table-pane tbody tr{display:block!important;width:100%!important;margin-left:0!important;margin-right:0!important;}',      /* 整条表格容器链撑满可用宽度 */
       '.doc-table-pane .n-data-table,.doc-table-pane .n-data-table-base,',
       '.doc-table-pane .n-data-table-base-table,.doc-table-pane .n-data-table-base-table-body,',
       '.doc-table-pane .n-scrollbar,.doc-table-pane .n-scrollbar-container,',
