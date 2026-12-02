@@ -151,6 +151,25 @@
       '#demo-presets{flex-wrap:nowrap!important;overflow-x:auto!important;padding:0 10px 6px!important;gap:6px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;}',
       '#demo-presets::-webkit-scrollbar{display:none;}',
       '#demo-presets button{flex:0 0 auto!important;white-space:nowrap!important;font-size:11.5px!important;padding:5px 10px!important;}',
+      /* ===== 系统设置：返回按钮 + 表格卡片化 ===== */
+      '.sys-head{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:10px 12px!important;flex-wrap:wrap!important;}',
+      '.sys-head>div{flex:0 0 auto!important;}',
+      '.sys-head>div:first-child{flex:1 1 auto!important;min-width:0!important;}',
+      '.sys-head h3{font-size:15px!important;}',
+      '.sys-back{flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1px solid #e2e8f0;background:#fff;color:#334155;font:inherit;font-size:15px;line-height:1;cursor:pointer;}',
+      '.sys-cards .n-data-table,.sys-cards .n-data-table-wrapper,.sys-cards .n-data-table-base,.sys-cards .n-data-table-base-table,.sys-cards .n-data-table-base-table-body,.sys-cards .n-scrollbar,.sys-cards .n-scrollbar-container,.sys-cards .n-scrollbar-content{width:100%!important;min-width:0!important;max-width:100%!important;}',
+      '.sys-cards table,.sys-cards tbody{display:block!important;width:100%!important;min-width:0!important;}',
+      '.sys-cards colgroup,.sys-cards thead{display:none!important;}',
+      '.sys-cards tbody{container-type:inline-size;}',
+      '.sys-cards tbody tr{display:block!important;box-sizing:border-box;padding:2.4cqw!important;margin:0 0 2.1cqw 0!important;border:1px solid #e2e8f0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);}',
+      '.sys-cards tbody tr:last-child{margin-bottom:0!important;}',
+      '.sys-cards tbody td{display:flex!important;align-items:baseline!important;gap:1.6cqw!important;width:100%!important;max-width:100%!important;padding:0.8cqw 0!important;margin:0!important;border:0!important;background:transparent!important;font-size:clamp(11.5px,1.8cqw,13px)!important;white-space:normal!important;word-break:break-word!important;}',
+      '.sys-cards tbody td::before{content:attr(data-lbl);flex:0 0 64px;color:#94a3b8;font-size:clamp(10.5px,1.6cqw,12px);}',
+      '.sys-cards tbody td[data-lbl=""]::before{content:none!important;flex:0 0 0!important;}',
+      '.sys-cards tbody td:empty{display:none!important;}',
+      '.sys-cards tbody td>*{min-width:0!important;max-width:100%!important;}',
+      '.sys-cards tbody td .n-button{margin:1px 4px 1px 0;}',
+      '.sys-cards tbody td .n-tag{margin:1px 4px 1px 0;}',
       '}',
     ].join('');
     document.head.appendChild(s);
@@ -175,7 +194,7 @@
 
   function labelCells() {
     if (!MOBILE()) return;
-    document.querySelectorAll('.doc-table-pane').forEach(function (pane) {
+    document.querySelectorAll('.doc-table-pane,.sys-cards').forEach(function (pane) {
       var heads = [];
       pane.querySelectorAll('thead th').forEach(function (th) { heads.push((th.textContent || '').trim()); });
       if (!heads.length) return;
@@ -190,6 +209,8 @@
   function isSystem() { return (location.hash || '').indexOf('/system') !== -1; }
 
   function findSidebar() {
+    var direct = document.querySelector('div.w-56');
+    if (direct && (direct.textContent || '').indexOf('概览') !== -1) return direct;
     var best = null, score = 0;
     document.querySelectorAll('div,aside,nav').forEach(function (el) {
       if (el.id === 'demo-system-fab') return;
@@ -245,27 +266,48 @@
 
   function setupSystem() {
     var fab = document.getElementById('demo-system-fab');
+    if (fab) fab.remove();
+    var back = document.getElementById('sys-back');
     if (!MOBILE() || !isSystem()) {
       if (sysSidebar) {
         try { sysSidebar.style.removeProperty('display'); } catch (e) { /* ignore */ }
         sysSidebar = null;
       }
-      if (fab) fab.remove();
+      if (back) back.remove();
       return;
     }
     var sb = findSidebar();
     if (!sb) return;
     sysSidebar = sb;
     sb.style.setProperty('display', 'none', 'important');
-    var items = clickableIn(sb);
-    if (!items.length || fab) return;
-    var f = document.createElement('button');
-    f.id = 'demo-system-fab'; f.type = 'button'; f.textContent = '设置';
-    f.style.cssText = 'position:fixed;right:14px;bottom:74px;z-index:8000;padding:12px 18px;border-radius:999px;border:0;' +
-      'background:linear-gradient(135deg,#3b82f6,#4f46e5);color:#fff;font:inherit;font-size:13px;font-weight:600;' +
-      'cursor:pointer;box-shadow:0 8px 22px rgba(59,130,246,.45);';
-    f.onclick = function () { openSheet('系统设置', items); };
-    document.body.appendChild(f);
+
+    var pane = sb.nextElementSibling;
+    if (!pane) return;
+    var head = pane.firstElementChild;
+    var body = pane.children[1];
+    if (head) head.classList.add('sys-head');
+
+    var overview = null;
+    sb.querySelectorAll('button').forEach(function (b) {
+      if (!overview && (b.textContent || '').trim() === '概览') overview = b;
+    });
+    var onHome = !!(overview && overview.className.indexOf('bg-blue-50') >= 0);
+    if (body) body.classList.toggle('sys-cards', !onHome);
+
+    if (onHome) {
+      if (back) back.remove();
+      return;
+    }
+    if (!back && head && overview) {
+      back = document.createElement('button');
+      back.id = 'sys-back';
+      back.type = 'button';
+      back.className = 'sys-back';
+      back.textContent = '\u2190';
+      back.setAttribute('aria-label', '返回设置主页');
+      back.onclick = function () { overview.click(); };
+      head.insertBefore(back, head.firstChild);
+    }
   }
 
   /* 审核页标记：识别右栏（w-[420px]）并给上下两块打上响应式类 */

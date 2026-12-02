@@ -730,10 +730,28 @@
     if (path === '/system/roles') return list([{ id: 1, name: '系统管理员', description: '全部权限', permission_count: PERMS.length }, { id: 2, name: '质量工程师', description: '检索与报告', permission_count: 6 }]);
     if (path === '/system/permissions') return list(PERMS.map(function (p, i) { return { id: i + 1, code: p, name: p }; }));
     if (path === '/system/departments') return list([{ id: 1, name: '质量部', parent_id: null }, { id: 2, name: '工艺部', parent_id: null }]);
-    if (path === '/system/logs') return list([]);
+    if (path === '/system/logs') return list([
+      { id: 1, user_id: 1, username: 'demo', real_name: '演示用户', action: 'login', target_type: '', target_id: '', detail: '登录系统', created_at: '2026-08-14 09:12:03' },
+      { id: 2, user_id: 1, username: 'demo', real_name: '演示用户', action: 'upload', target_type: 'document', target_id: 'd1', detail: '上传文档：示例机型 焊点虚焊 8D报告', created_at: '2026-08-14 10:22:41' },
+      { id: 3, user_id: 1, username: 'demo', real_name: '演示用户', action: 'search', target_type: '', target_id: '', detail: '知识库检索：虚焊', created_at: '2026-08-14 10:31:18' },
+      { id: 4, user_id: 1, username: 'demo', real_name: '演示用户', action: 'generate', target_type: 'report_draft', target_id: 'r1', detail: '生成 8D 报告：示例机型 焊点虚焊 8D报告', created_at: '2026-08-14 11:02:37' },
+      { id: 5, user_id: 2, username: 'qa01', real_name: '质量工程师', action: 'delete', target_type: 'conversation', target_id: 'cv3', detail: '删除历史对话', created_at: '2026-08-13 16:45:09' },
+    ]);
     if (path === '/system/doc-chat-records') return list([]);
     if (path === '/system/dictionaries') return list([]);
-    if (path === '/system/settings') return list([]);
+    if (path === '/system/settings') return list([
+      { id: 'mineru_api_url', group: 'mineru', key: 'api_url', label: 'MinerU API 地址', value: 'http://mineru.local:8080/api/v1/extract', type: 'text', description: '文档解析服务接口地址', updated_at: '2026-08-01', editable: true },
+      { id: 'mineru_timeout', group: 'mineru', key: 'timeout', label: '解析超时时间(秒)', value: '300', type: 'number', description: '单文档解析最大等待时间', updated_at: '2026-08-01', editable: true },
+      { id: 'vlm_api_url', group: 'mineru_vlm', key: 'api_url', label: 'MinerU-VLM 地址', value: 'http://mineru-vlm.local:8000/v1', type: 'text', description: '增强解析服务地址', updated_at: '2026-08-01', editable: true },
+      { id: 'qdrant_url', group: 'qdrant', key: 'url', label: 'Qdrant 服务地址', value: 'http://qdrant.local:6333', type: 'text', description: '向量数据库连接地址', updated_at: '2026-08-01', editable: true },
+      { id: 'qdrant_collection', group: 'qdrant', key: 'collection', label: '默认 Collection', value: 'knowledge_base', type: 'text', description: '向量存储默认集合名称', updated_at: '2026-08-01', editable: true },
+      { id: 'ai_provider', group: 'ai_provider', key: 'provider', label: 'AI 提供商', value: 'openai', type: 'select', options: ['openai', 'azure', 'qwen', 'zhipu', 'custom'], description: '大模型服务提供商', updated_at: '2026-08-01', editable: true },
+      { id: 'ai_api_key', group: 'ai_provider', key: 'api_key', label: 'API Key', value: '已配置', type: 'password', description: '大模型 API 密钥', updated_at: '2026-08-01', editable: true, sensitive: true },
+      { id: 'ai_model', group: 'ai_provider', key: 'model', label: '模型名称', value: 'gpt-4o', type: 'text', description: '默认使用的模型 ID', updated_at: '2026-08-01', editable: true },
+      { id: 'neo4j_url', group: 'neo4j', key: 'uri', label: 'Neo4j 地址', value: 'bolt://neo4j.local:7687', type: 'text', description: '图数据库连接地址', updated_at: '2026-08-01', editable: true },
+      { id: 'rag_top_k', group: 'rag', key: 'top_k', label: '检索返回条数', value: '8', type: 'integer', description: '向量检索默认返回的 chunk 数', updated_at: '2026-08-01', editable: true },
+      { id: 'server_port', group: 'server', key: 'port', label: '服务端口', value: '5000', type: 'number', description: '后端服务监听端口', updated_at: '2026-08-01', editable: false },
+    ]);
     if (path === '/system/settings/env-content') return ok({ content: '# demo env\nFLASK_PORT=5000\n' });
     if (path === '/dev-logs/' || path.indexOf('/dev-logs/') === 0) return list([]);
 
