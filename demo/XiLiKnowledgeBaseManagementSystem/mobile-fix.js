@@ -1,6 +1,6 @@
 /* 移动端重构层
- *  - 页面根容器确定高度（修复 h-full 在窄屏塌陷）
- *  - 文档表格 -> 卡片行：固定标签列 + 左对齐值列
+ *  - 页面根容器确定高度（修复 h-full 塌陷）
+ *  - 文档卡片：复选框左浮动、标题环绕、元信息内联换行，字号用 clamp 随屏宽缩放
  *  - 系统管理：左侧树 -> 右下角浮动按钮 + 底部二级菜单
  */
 (function () {
@@ -16,34 +16,39 @@
     s.id = 'demo-mobile-css';
     s.textContent = [
       '@media (max-width:900px){',
-      /* 一行一条卡片 */
+      /* ---- 表格容器：普通块流 + 满宽 ---- */
+      '.doc-table-pane table,.doc-table-pane tbody{display:block!important;width:100%!important;min-width:0!important;}',
+      '.doc-table-pane colgroup{display:none!important;}',
       '.doc-table-pane thead{display:none!important;}',
-      '.doc-table-pane tbody tr{display:block!important;border:1px solid #e2e8f0;border-radius:12px;',
-      'padding:10px 12px!important;margin-bottom:10px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);}',
-      /* 元信息：一行内联芯片，充分利用横向空间 */
-      '.doc-table-pane tbody td{display:inline-flex!important;align-items:center;gap:6px!important;',
-      'width:auto!important;max-width:100%!important;margin:6px 12px 0 0!important;padding:0!important;',
-      'border:0!important;background:transparent!important;white-space:normal!important;vertical-align:middle;}',
-      '.doc-table-pane tbody td::before{content:attr(data-lbl);color:#94a3b8;font-size:11px;line-height:1.4;flex:0 0 auto;}',
-      '.doc-table-pane tbody td>*{min-width:0!important;max-width:100%!important;font-size:12.5px!important;',
-      'word-break:break-word!important;white-space:normal!important;line-height:1.4!important;}',
-      /* 勾选列：左上角 */
-      '.doc-table-pane tbody td:first-child{display:block!important;margin:0 0 2px 0!important;}',
-      '.doc-table-pane tbody td:first-child::before{display:none!important;}',
-      /* 关键：tbody 必须是普通块流，否则 tr 会被表格算法收缩到内容宽度 */
-      '.doc-table-pane table,.doc-table-pane tbody,.doc-table-pane tbody tr{display:block!important;width:100%!important;margin-left:0!important;margin-right:0!important;}',      /* 整条表格容器链撑满可用宽度 */
       '.doc-table-pane .n-data-table,.doc-table-pane .n-data-table-base,',
       '.doc-table-pane .n-data-table-base-table,.doc-table-pane .n-data-table-base-table-body,',
       '.doc-table-pane .n-scrollbar,.doc-table-pane .n-scrollbar-container,',
-      '.doc-table-pane .n-scrollbar-content,.doc-table-pane .n-data-table-table,',
-      '.doc-table-pane tbody{width:100%!important;min-width:0!important;max-width:100%!important;}',      /* 标题列：独占一行 */
-      '.doc-table-pane tbody td:nth-child(2){display:block!important;width:100%!important;margin:0 0 4px 0!important;}',
+      '.doc-table-pane .n-scrollbar-content{width:100%!important;min-width:0!important;max-width:100%!important;}',
+      /* ---- 卡片 ---- */
+      '.doc-table-pane tbody tr{display:block!important;width:100%!important;box-sizing:border-box;',
+      'padding:clamp(9px,2.2vw,13px)!important;margin-bottom:10px;',
+      'border:1px solid #e2e8f0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);}',
+      '.doc-table-pane tbody tr::after{content:"";display:block;clear:both;}',
+      /* ---- 复选框：左上角浮动，不居中 ---- */
+      '.doc-table-pane tbody td:first-child{float:left!important;display:flex!important;align-items:flex-start!important;',
+      'justify-content:flex-start!important;width:clamp(22px,5vw,26px)!important;margin:1px 8px 0 0!important;',
+      'padding:0!important;border:0!important;background:transparent!important;min-height:0!important;}',
+      '.doc-table-pane tbody td:first-child::before{display:none!important;}',
+      /* ---- 标题：环绕浮动的复选框，占满剩余宽度 ---- */
+      '.doc-table-pane tbody td:nth-child(2){display:block!important;width:auto!important;',
+      'padding:0 0 6px 0!important;margin:0!important;border:0!important;background:transparent!important;}',
       '.doc-table-pane tbody td:nth-child(2)::before{display:none!important;}',
-      '.doc-table-pane tbody td:nth-child(2)>*{display:block!important;width:100%!important;',
-      'white-space:normal!important;overflow:visible!important;text-overflow:clip!important;',
-      'font-size:15px!important;font-weight:600!important;color:#0f172a!important;line-height:1.45!important;}',
-      '.doc-table-pane tbody td:nth-child(2)>*{display:block!important;width:100%!important;',
-      'white-space:normal!important;overflow:visible!important;text-overflow:clip!important;}',
+      '.doc-table-pane tbody td:nth-child(2)>*{display:block!important;white-space:normal!important;',
+      'overflow:visible!important;text-overflow:clip!important;word-break:break-word!important;',
+      'font-size:clamp(14px,3.4vw,16.5px)!important;font-weight:600!important;color:#0f172a!important;line-height:1.45!important;}',
+      /* ---- 元信息：内联自动换行 ---- */
+      '.doc-table-pane tbody td:nth-child(n+3){display:inline-flex!important;align-items:center;gap:6px!important;',
+      'width:auto!important;max-width:100%!important;margin:6px 12px 0 0!important;padding:0!important;',
+      'border:0!important;background:transparent!important;white-space:normal!important;vertical-align:middle;}',
+      '.doc-table-pane tbody td:nth-child(n+3)::before{content:attr(data-lbl);flex:0 0 auto;color:#94a3b8;',
+      'font-size:clamp(10.5px,2.4vw,12px);line-height:1.4;}',
+      '.doc-table-pane tbody td:nth-child(n+3)>*{min-width:0!important;max-width:100%!important;',
+      'font-size:clamp(11.5px,2.7vw,13px)!important;line-height:1.4!important;word-break:break-word!important;white-space:normal!important;}',
       '}',
     ].join('');
     document.head.appendChild(s);
