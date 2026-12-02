@@ -204,7 +204,9 @@
       '.sys-rowhead2>div:first-child{flex:1 1 auto!important;min-width:0!important;}',
       '.sys-rowhead2>div:first-child>div{min-width:0!important;}',
       '.sys-rowhead2>button{flex:0 0 auto!important;height:28px!important;padding:0 8px!important;}',
-      '.sys-rowhead2 .n-button__content{font-size:10.5px!important;white-space:nowrap!important;line-height:1!important;}',      '}',
+      '.sys-rowhead2 .n-button__content{font-size:10.5px!important;white-space:nowrap!important;line-height:1!important;}',      '.sys-cards .flex:has(>.n-input){flex-wrap:nowrap!important;gap:8px!important;}',
+      '.sys-cards .flex>.n-input{flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;}',
+      '.sys-cards .flex>.n-button{flex:0 0 auto!important;}',      '}',
     ].join('');
     document.head.appendChild(s);
   }

@@ -660,7 +660,14 @@
       return chatStream(qtext);
     }
     if (path === '/ai/chat') return ok({ content: answerFor(body.question || ''), sources: sourcesFor(0) });
-    if (path === '/ai/chat-records' || path === '/ai/recommend-actions' || path === '/ai/root-cause') return list([]);
+    if (path === '/ai/chat-records') {
+      return page([
+        { id: 1, conversation_id: 'cv1', user_id: 1, username: 'demo', real_name: '演示用户', userName: '演示用户', role: 'user', question: '虚焊的常见根本原因有哪些？', answer: '常见原因包括回流焊峰值温度偏低、连接器引脚共面度超差、焊膏活性不足以及钢网开孔尺寸不合适。', created_at: '2026-08-14 10:31:02' },
+        { id: 2, conversation_id: 'cv1', user_id: 1, username: 'demo', real_name: '演示用户', userName: '演示用户', role: 'assistant', question: '炉温曲线应该怎么调整？', answer: '建议将峰值温度控制在 235–245℃，液相以上时间 60–90s，并对二号温区做重新校准后复测。', created_at: '2026-08-14 10:32:40' },
+        { id: 3, conversation_id: 'cv2', user_id: 2, username: 'qa01', real_name: '质量工程师', userName: '质量工程师', role: 'user', question: '批次 A 和批次 B 的不良率差多少？', answer: '批次 A 不良率 1.83%，批次 B 为 1.75%，差异在抽样波动范围内。', created_at: '2026-08-13 15:02:11' },
+      ]);
+    }
+    if (path === '/ai/recommend-actions' || path === '/ai/root-cause') return list([]);
 
     /* --- 报告 --- */
     if (path === '/system/report-classes') return list(REPORT_CLASSES);
@@ -740,7 +747,13 @@
       { id: 4, user_id: 1, username: 'demo', real_name: '演示用户', action: 'generate', target_type: 'report_draft', target_id: 'r1', detail: '生成 8D 报告：示例机型 焊点虚焊 8D报告', created_at: '2026-08-14 11:02:37' },
       { id: 5, user_id: 2, username: 'qa01', real_name: '质量工程师', action: 'delete', target_type: 'conversation', target_id: 'cv3', detail: '删除历史对话', created_at: '2026-08-13 16:45:09' },
     ]);
-    if (path === '/system/doc-chat-records') return list([]);
+    if (path === '/system/doc-chat-records') {
+      return page([
+        { id: 1, doc_id: 'd1', doc_name: '示例机型 焊点虚焊 8D报告', user_id: 1, username: 'demo', real_name: '演示用户', question: '这份报告的 D4 根本原因是什么？', answer: '回流焊峰值温度实测 231℃，低于 235–245℃ 工艺窗口，叠加连接器引脚共面度超差，冷却阶段形成微裂纹。', created_at: '2026-08-14 10:40:12' },
+        { id: 2, doc_id: 'd1', doc_name: '示例机型 焊点虚焊 8D报告', user_id: 1, username: 'demo', real_name: '演示用户', question: 'D5 有哪些永久对策？', answer: '回流炉温区重新校准并纳入月度点检；下轮钢网开版调整开孔尺寸；连接器来料增加共面度抽检项。', created_at: '2026-08-14 10:41:55' },
+        { id: 3, doc_id: 'd3', doc_name: '回流焊温区偏移导致虚焊 客诉分析', user_id: 2, username: 'qa01', real_name: '质量工程师', question: '临时对策包含哪些内容？', answer: '更换加热棒并重新校准炉温曲线；在制品增加 100% 外观复检；库存批次抽样推拉力测试提高到 5%。', created_at: '2026-08-13 16:20:30' },
+      ]);
+    }
     if (path === '/system/dictionaries') return list([]);
     if (path === '/system/settings') return list([
       { id: 'mineru_api_url', group: 'mineru', key: 'api_url', label: 'MinerU API 地址', value: 'http://mineru.local:8080/api/v1/extract', type: 'text', description: '文档解析服务接口地址', updated_at: '2026-08-01', editable: true },
