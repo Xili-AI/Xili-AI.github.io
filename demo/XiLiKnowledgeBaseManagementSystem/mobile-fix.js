@@ -16,6 +16,7 @@
     s.id = 'demo-mobile-css';
     s.textContent = [
       '@media (max-width:900px){',
+      'html,body{overflow-x:clip!important;}',
       /* 卡片容器：以列表自身宽度为基准（container query 单位） */
       '.doc-table-pane tbody{display:block!important;width:100%!important;min-width:0!important;',
       'container-type:inline-size;}',
@@ -80,6 +81,50 @@
       '.demo-nav-item>div{width:20px!important;height:20px!important;}',
       '.demo-nav-item svg{width:15px!important;height:15px!important;}',
       '.demo-nav-item>span{font-size:10px!important;line-height:1.15!important;white-space:nowrap!important;letter-spacing:-0.02em;}',,
+      /* ===== AI 对话：会话抽屉 + 引用底部弹层 ===== */
+      '.ai-convs{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:84vw!important;max-width:310px!important;z-index:9003!important;border-radius:0 16px 16px 0!important;transform:translateX(-105%);transition:transform .26s ease;box-shadow:10px 0 30px rgba(15,23,42,.25);display:flex!important;max-height:none!important;height:100%!important;}',
+      '.ai-convs.open{transform:translateX(0)!important;}',
+      '.ai-chat{flex:1 1 auto!important;min-height:0!important;}',
+      '.ai-chat>div:first-child{padding:8px 12px!important;gap:6px!important;}',
+      '.ai-chat>div:first-child p{display:none!important;}',
+      '.ai-chat>div:first-child h3{font-size:14px!important;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+      '.ai-chat>div:nth-child(2){padding:12px!important;}',
+      '.ai-chat>div:last-child{padding:8px!important;}',
+      '.ai-chat .ai-btn{padding:4px 9px!important;border-radius:999px!important;border:1px solid #e2e8f0!important;background:#f8fafc!important;color:#475569!important;font:inherit;font-size:11px!important;line-height:1.2!important;cursor:pointer;flex:0 0 auto;}',
+      '.ai-ctx-label{display:none!important;}',
+      '.ai-sources{position:fixed!important;right:0!important;top:0!important;bottom:0!important;left:auto!important;width:88vw!important;max-width:380px!important;height:100%!important;max-height:none!important;z-index:9003!important;border-radius:16px 0 0 16px!important;transform:translateX(105%);transition:transform .26s ease;box-shadow:-10px 0 30px rgba(15,23,42,.25);}',
+      '.ai-sources.open{transform:translateX(0)!important;}',
+      '.ai-sources>div:first-child{padding-right:34px!important;}',
+      '.ai-close{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:999px;border:0;background:#f1f5f9;color:#64748b;font:inherit;font-size:13px;line-height:26px;text-align:center;cursor:pointer;z-index:5;}',
+      '.ai-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:9001;opacity:0;pointer-events:none;transition:opacity .2s;}',
+      '.ai-backdrop.open{opacity:1;pointer-events:auto;}',
+      /* ===== 报告生成列表 ===== */
+      '.rep-head{flex-direction:column!important;align-items:stretch!important;gap:10px!important;margin-bottom:10px!important;}',
+      '.rep-head>div:last-child{width:100%!important;justify-content:space-between!important;gap:8px!important;}',
+      '.rep-head>div:last-child>div:first-child{flex:1 1 auto!important;min-width:0!important;}',
+      '.rep-head .n-select{width:100%!important;}',
+      '.rep-head p{display:none!important;}',
+      '.rep-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-bottom:10px!important;}',
+      '.rep-stats>div{padding:10px!important;gap:8px!important;border-radius:12px!important;min-width:0!important;}',
+      '.rep-stats p.text-xl{font-size:20px!important;line-height:1.1!important;}',
+      '.rep-row{padding:12px!important;}',
+      '.rep-row>div{flex-wrap:wrap!important;gap:10px!important;align-items:flex-start!important;}',
+      '.rep-row>div>div.min-w-0{flex:1 1 0!important;min-width:0!important;}',
+      '.rep-row>div>div[class*="w-full"]{flex:0 0 100%!important;width:100%!important;}',
+      '.rep-row>div>div:last-child{width:100%!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:6px!important;}',
+      '.rep-row .truncate{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;}',
+      /* ===== 知识库筛选：标签 + 控件单行 ===== */
+      '.kb-filters{flex-direction:column!important;gap:8px!important;align-items:stretch!important;}',
+      '.kb-filters>div{width:100%!important;flex-direction:row!important;align-items:center!important;gap:8px!important;}',
+      '.kb-filters>div>span{flex:0 0 62px!important;width:62px!important;}',
+      '.kb-filters .n-select{flex:1 1 auto!important;width:auto!important;max-width:100%!important;}',
+      '.kb-filters>div:last-child{justify-content:flex-end!important;}',
+      /* ===== PPT 编辑器工具栏 ===== */
+      '.ppt-head{flex-wrap:wrap!important;gap:8px!important;align-items:flex-start!important;padding:8px 10px!important;}',
+      '.ppt-head>div:first-child{width:100%!important;min-width:0!important;}',
+      '.ppt-head>div:first-child>div{min-width:0!important;}',
+      '.ppt-head>div:last-child{width:100%!important;flex-wrap:wrap!important;gap:6px!important;}',
+      '.ppt-body{overflow:auto!important;-webkit-overflow-scrolling:touch;}',,
       '}',
     ].join('');
     document.head.appendChild(s);
@@ -117,7 +162,9 @@
     document.querySelectorAll('div,aside,nav').forEach(function (el) {
       if (el.id === 'demo-system-fab') return;
       var w = el.getBoundingClientRect().width;
-      if (!w || w > 340) return;
+      if (!w || w > 340 || w < 140) return;
+      if (el.classList.contains('grid')) return;
+      if (el.querySelector('.grid')) return;
       var t = el.textContent || '', n = 0;
       SYS_LABELS.forEach(function (l) { if (t.indexOf(l) !== -1) n += 1; });
       if (n > score) { score = n; best = el; }
@@ -204,7 +251,171 @@
     if (nav) nav.classList.add('demo-nav');
     bar.querySelectorAll('nav > a').forEach(function (a) { a.classList.add('demo-nav-item'); });
   }
-  function tick() { injectCSS(); fixHeights(); labelCells(); setupSystem(); tagReview(); tagNav(); }
+  /* ===== AI 对话：隐藏会话栏、引用改为底部弹层 ===== */
+  function isAiPage() { return (location.hash || '').indexOf('/ai') !== -1; }
+
+  function aiBackdrop() { return document.querySelector('.ai-backdrop'); }
+
+  function openAiDrawer(el) {
+    if (!el) return;
+    document.querySelectorAll('.ai-convs,.ai-sources').forEach(function (d) {
+      if (d !== el) d.classList.remove('open');
+    });
+    el.classList.add('open');
+    var bd = aiBackdrop();
+    if (bd) bd.classList.add('open');
+  }
+
+  function closeAiDrawers() {
+    document.querySelectorAll('.ai-convs.open,.ai-sources.open').forEach(function (d) { d.classList.remove('open'); });
+    var bd = aiBackdrop();
+    if (bd) bd.classList.remove('open');
+  }
+
+  function toggleAiSources(open) {
+    var s = document.querySelector('.ai-sources');
+    if (!s) return;
+    var on = typeof open === 'boolean' ? open : !s.classList.contains('open');
+    if (on) openAiDrawer(s); else s.classList.remove('open');
+    var bd = aiBackdrop();
+    if (bd && s.classList.contains('open')) bd.classList.add('open');
+    else if (bd && !document.querySelector('.ai-convs.open')) bd.classList.remove('open');
+  }
+
+  function openConvSheet(convs) {
+    var items = [];
+    var newBtn = null;
+    convs.querySelectorAll('button').forEach(function (b) {
+      if (!newBtn && (b.textContent || '').trim() === '新建对话') newBtn = b;
+    });
+    if (newBtn) items.push({ t: '＋ 新建对话', el: newBtn });
+    convs.querySelectorAll('div.group').forEach(function (row) {
+      var t = (row.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t) items.push({ t: t.slice(0, 26), el: row });
+    });
+    if (items.length) openSheet('历史会话', items);
+  }
+
+  function setupAI() {
+    if (!MOBILE() || !isAiPage()) return;
+    var convs = null;
+    document.querySelectorAll('div').forEach(function (d) {
+      if (!convs && d.classList && d.classList.contains('lg:w-56')) convs = d;
+    });
+    if (!convs) return;
+    var main = convs.nextElementSibling;
+    if (!main) return;
+    var chat = main.firstElementChild, sources = main.lastElementChild;
+    if (!chat || !sources) return;
+    convs.classList.add('ai-convs');
+    chat.classList.add('ai-chat');
+    sources.classList.add('ai-sources');
+
+    var header = chat.firstElementChild;
+    var right = header && header.lastElementChild;
+    if (right && !chat.querySelector('.ai-btn')) {
+      var label = right.querySelector('span');
+      if (label) label.classList.add('ai-ctx-label');
+      var bSrc = document.createElement('button');
+      bSrc.type = 'button'; bSrc.className = 'ai-btn'; bSrc.textContent = '引用';
+      bSrc.onclick = function () { toggleAiSources(); };
+      var bConv = document.createElement('button');
+      bConv.type = 'button'; bConv.className = 'ai-btn'; bConv.textContent = '会话';
+      bConv.onclick = function () { openAiDrawer(convs); };
+      right.insertBefore(bSrc, right.firstChild);
+      right.insertBefore(bConv, right.firstChild);
+    }
+
+    if (!convs.querySelector('.ai-close')) {
+      var convHead = convs.firstElementChild;
+      if (convHead) {
+        convHead.style.position = 'relative';
+        var cBtn = document.createElement('button');
+        cBtn.type = 'button'; cBtn.className = 'ai-close'; cBtn.textContent = '✕';
+        cBtn.onclick = function () { closeAiDrawers(); };
+        convHead.appendChild(cBtn);
+      }
+    }
+    if (!sources.querySelector('.ai-close')) {
+      var srcHead = sources.firstElementChild;
+      if (srcHead) {
+        srcHead.style.position = 'relative';
+        var sBtn = document.createElement('button');
+        sBtn.type = 'button'; sBtn.className = 'ai-close'; sBtn.textContent = '✕';
+        sBtn.onclick = function () { closeAiDrawers(); };
+        srcHead.appendChild(sBtn);
+      }
+    }
+    if (!convs._wired) {
+      convs._wired = true;
+      convs.addEventListener('click', function (e) {
+        var row = e.target && e.target.closest ? e.target.closest('div.group') : null;
+        if (row) setTimeout(closeAiDrawers, 80);
+      }, true);
+    }
+    if (!sources._wired) {
+      sources._wired = true;
+      var bd = document.createElement('div');
+      bd.className = 'ai-backdrop';
+      bd.onclick = function () { closeAiDrawers(); };
+      document.body.appendChild(bd);
+      sources._bd = bd;
+      chat.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (btn && (btn.textContent || '').indexOf('查看来源') >= 0) {
+          setTimeout(function () { toggleAiSources(true); }, 90);
+        }
+      }, true);
+    }
+  }
+
+  /* ===== 报告生成列表 ===== */
+  function setupReport() {
+    if (!MOBILE()) return;
+    var h2 = null;
+    document.querySelectorAll('h2').forEach(function (n) {
+      if (!h2 && (n.textContent || '').trim() === '报告编撰') h2 = n;
+    });
+    if (!h2) return;
+    var head = h2.parentElement && h2.parentElement.parentElement;
+    if (!head) return;
+    head.classList.add('rep-head');
+    var page = h2.closest('div.h-full') || head.parentElement;
+    if (!page) return;
+    page.classList.add('rep-page');
+    var stats = page.querySelector('div.grid');
+    if (stats) stats.classList.add('rep-stats');
+    var list = page.querySelector('div.divide-y');
+    if (list) {
+      Array.prototype.forEach.call(list.children, function (row) { row.classList.add('rep-row'); });
+    }
+  }
+
+  /* ===== 知识库筛选紧凑化 ===== */
+  function setupKB() {
+    if (!MOBILE()) return;
+    if ((location.hash || '').indexOf('/knowledge') === -1) return;
+    document.querySelectorAll('div.flex-wrap').forEach(function (d) {
+      if (d.classList.contains('kb-filters')) return;
+      var t = d.textContent || '';
+      if (t.indexOf('报告类型') !== -1 && t.indexOf('实体类') !== -1) d.classList.add('kb-filters');
+    });
+  }
+
+  /* ===== PPT 编辑器 ===== */
+  function setupPpt() {
+    if (!MOBILE()) return;
+    if ((location.hash || '').indexOf('/report/edit') === -1) return;
+    var root = document.querySelector('div.h-full.w-full.flex.flex-col');
+    if (!root) return;
+    root.classList.add('ppt-page');
+    var head = root.firstElementChild;
+    if (head) head.classList.add('ppt-head');
+    var body = root.children[1];
+    if (body) body.classList.add('ppt-body');
+  }
+
+  function tick() { injectCSS(); fixHeights(); labelCells(); setupSystem(); tagReview(); tagNav(); setupAI(); setupReport(); setupKB(); setupPpt(); }
   tick();
   setInterval(tick, 700);
   window.addEventListener('resize', tick);
