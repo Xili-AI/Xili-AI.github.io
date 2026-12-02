@@ -174,11 +174,15 @@
       '.sys-rowhead>div:first-child{flex:1 1 100%!important;min-width:0!important;flex-wrap:wrap!important;}',
       '.sys-rowhead>div:first-child>span:last-child{white-space:normal!important;word-break:break-word!important;line-height:1.35;}',
       '.sys-rowhead>div:last-child{flex:1 1 100%!important;flex-wrap:wrap!important;gap:6px!important;justify-content:flex-end!important;}',      '.sys-rowhead .n-upload{display:inline-flex!important;width:auto!important;}',
-      '.sys-cards .n-tree-node-content{flex-wrap:wrap!important;row-gap:4px!important;}',
-      '.sys-cards .n-tree-node-content__text{flex:1 1 100%!important;min-width:0!important;white-space:normal!important;}',
-      '.sys-cards .n-tree-node-content__text .text-sm{white-space:normal!important;word-break:break-word!important;}',
-      '.sys-cards .n-tree-node-content__suffix{flex:1 1 100%!important;justify-content:flex-end!important;margin-left:0!important;}',
-      '.sys-cards .n-tree-node-content__suffix>div{flex-wrap:wrap!important;justify-content:flex-end!important;}',      '}',
+      '.sys-cards .n-tree-node{padding:6px 0!important;border-bottom:1px solid #f1f5f9;}',
+      '.sys-cards .n-tree-node-content{flex-direction:column!important;align-items:stretch!important;gap:5px!important;}',
+      '.sys-cards .n-tree-node-content__text{flex:0 0 auto!important;width:100%!important;min-width:0!important;white-space:normal!important;}',
+      '.sys-cards .n-tree-node-content__text .text-sm{white-space:normal!important;word-break:break-word!important;font-size:13.5px!important;}',
+      '.sys-cards .n-tree-node-content__suffix{flex:0 0 auto!important;width:100%!important;justify-content:flex-end!important;margin-left:0!important;}',
+      '.sys-cards .n-tree-node-content__suffix>div{flex-wrap:nowrap!important;justify-content:flex-end!important;gap:4px!important;}',
+      '.sys-cards .n-tree-node-content__suffix>div>span{font-size:0!important;margin-right:2px!important;}',
+      '.sys-cards .n-tree-node-content__suffix>div>span::before{content:"默认";font-size:10px;color:#94a3b8;}',
+      '.sys-cards .n-tree-node-content__suffix .n-button{flex:0 0 auto!important;}',      '}',
     ].join('');
     document.head.appendChild(s);
   }
